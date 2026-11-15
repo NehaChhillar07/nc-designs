@@ -9,7 +9,7 @@
 // where the founder already is.
 // Reduced motion: the print crossfades instead of being dealt.
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -30,13 +30,28 @@ const S = w.sentence;
 type Stuck = (typeof S.stuck)[number];
 const CAVEAT = { fontFamily: "var(--font-caveat), cursive" } as const;
 const PANEL_W = 288; // the answer panel's widest (18rem)
+const ADVANCE_MS = 4000; // how long each proof stays before the next comes round
 
 // One blank: the chosen word, underlined, opening a small paper panel of
 // answers in the site's own type (a native select would open its menu at the
 // headline's size). The ARIA listbox pattern: the word is a button that
 // opens the list; arrows, Home and End move, Enter or Space choose, Escape
 // or a click outside close, and focus goes back to the word.
-function Blank({ id, label, value, options, onChange }: { id: string; label: string; value: string; options: { value: string; label: string }[]; onChange: (v: string) => void }) {
+function Blank({
+    id,
+    label,
+    value,
+    options,
+    onChange,
+    onOpenChange,
+}: {
+    id: string;
+    label: string;
+    value: string;
+    options: { value: string; label: string }[];
+    onChange: (v: string) => void;
+    onOpenChange?: (open: boolean) => void;
+}) {
     const [open, setOpen] = useState(false);
     const [active, setActive] = useState(0);
     const [pos, setPos] = useState({ top: 0, left: 0 });
@@ -59,9 +74,11 @@ function Blank({ id, label, value, options, onChange }: { id: string; label: str
         }
         setActive(start);
         setOpen(true);
+        onOpenChange?.(true);
     };
     const close = (refocus = true) => {
         setOpen(false);
+        onOpenChange?.(false);
         if (refocus) word.current?.focus();
     };
     const choose = (i: number) => {
@@ -229,6 +246,30 @@ export function SentenceHero() {
     const stuck = S.stuck.find((s) => s.id === stuckId) ?? S.stuck[0];
     const reduce = useReducedMotionSafe();
 
+    // Until the visitor answers, the sentence shows itself off: every few
+    // seconds the next sticking point, and its proof, come round. It pauses
+    // while they hover or have a panel open, only runs on screen, stops for
+    // good at their first pick, and never runs under reduced motion.
+    const [touched, setTouched] = useState(false);
+    const [hovering, setHovering] = useState(false);
+    const [panelOpen, setPanelOpen] = useState(false);
+    const hero = useRef<HTMLElement>(null);
+    const onScreen = useInView(hero, { margin: "-20% 0px -20% 0px" });
+    const auto = !touched && !reduce;
+    const running = auto && onScreen && !hovering && !panelOpen;
+    useEffect(() => {
+        if (!running) return;
+        const t = window.setTimeout(() => {
+            const i = S.stuck.findIndex((s) => s.id === stuckId);
+            setStuckId(S.stuck[(i + 1) % S.stuck.length].id);
+        }, ADVANCE_MS);
+        return () => window.clearTimeout(t);
+    }, [running, stuckId]);
+    const pick = <T,>(set: (v: T) => void) => (v: T) => {
+        setTouched(true);
+        set(v);
+    };
+
     const sentence = `${S.pre} ${building} ${S.mid} ${who}, ${S.post} ${stuck.label}${S.end}`;
     const cal = resolveToken(CAL_LINK);
     const book = cal ? `${cal}?notes=${encodeURIComponent(sentence)}` : null;
@@ -236,7 +277,13 @@ export function SentenceHero() {
     const opts = (xs: readonly string[]) => xs.map((x) => ({ value: x, label: x }));
 
     return (
-        <section aria-labelledby="v2-wwm" className={cn(GRID, "items-start gap-y-12 md:gap-y-10")}>
+        <section
+            ref={hero}
+            aria-labelledby="v2-wwm"
+            onPointerEnter={(e) => e.pointerType === "mouse" && setHovering(true)}
+            onPointerLeave={() => setHovering(false)}
+            className={cn(GRID, "items-start gap-y-12 md:gap-y-10")}
+        >
             {/* A: the sentence. On phones the proof follows it directly, so an
                 answer visibly changes something; on desktop it sits beside. */}
             <div className="col-span-4 md:col-span-7 md:col-start-1 md:row-start-1 lg:col-start-2">
@@ -248,9 +295,9 @@ export function SentenceHero() {
                 <Spec name="display / sentence" type className="v2-display mt-6 text-[clamp(2.6rem,5.6vw,5.4rem)] leading-[1.08] tracking-[-0.015em] text-[var(--v2-ink)]">
                     {/* relative: the answer panels are placed against the sentence's box. */}
                     <p className="relative">
-                        {S.pre} <Blank id="wwm-building" label={S.labels.building} value={building} options={opts(S.building)} onChange={setBuilding} /> {S.mid}{" "}
-                        <Blank id="wwm-who" label={S.labels.who} value={who} options={opts(S.who)} onChange={setWho} />, {S.post}{" "}
-                        <Blank id="wwm-stuck" label={S.labels.stuck} value={stuckId} options={S.stuck.map((s) => ({ value: s.id, label: s.label }))} onChange={setStuckId} />
+                        {S.pre} <Blank id="wwm-building" label={S.labels.building} value={building} options={opts(S.building)} onChange={pick(setBuilding)} onOpenChange={setPanelOpen} /> {S.mid}{" "}
+                        <Blank id="wwm-who" label={S.labels.who} value={who} options={opts(S.who)} onChange={pick(setWho)} onOpenChange={setPanelOpen} />, {S.post}{" "}
+                        <Blank id="wwm-stuck" label={S.labels.stuck} value={stuckId} options={S.stuck.map((s) => ({ value: s.id, label: s.label }))} onChange={pick(setStuckId)} onOpenChange={setPanelOpen} />
                         {S.end}
                     </p>
                 </Spec>
@@ -264,7 +311,7 @@ export function SentenceHero() {
             </div>
 
             {/* The proof for the chosen answer, dealt onto the desk. */}
-            <div className="col-span-4 md:col-span-5 md:col-start-8 md:row-span-2 md:row-start-1 md:pt-24 lg:col-span-4 lg:col-start-9" aria-live="polite">
+            <div className="col-span-4 md:col-span-5 md:col-start-8 md:row-span-2 md:row-start-1 md:pt-24 lg:col-span-4 lg:col-start-9" aria-live={auto ? "off" : "polite"} data-proof>
                 <AnimatePresence mode="popLayout" initial={false}>
                     <motion.div
                         key={stuck.id}
@@ -277,6 +324,18 @@ export function SentenceHero() {
                         <ProofPrint p={stuck} />
                     </motion.div>
                 </AnimatePresence>
+                {/* How long until the next one: a hairline that fills, paused with the cycle. */}
+                {auto && (
+                    <span aria-hidden className="mx-auto mt-5 block h-px max-w-[440px] bg-[var(--v2-rule)]">
+                        <motion.span
+                            key={stuck.id}
+                            className="block h-full origin-left bg-[var(--v2-oxblood)]"
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: running ? 1 : 0 }}
+                            transition={running ? { duration: ADVANCE_MS / 1000, ease: "linear" } : { duration: 0.2 }}
+                        />
+                    </span>
+                )}
             </div>
             {/* C: what you get, and the ask. */}
             <div className="col-span-4 md:col-span-7 md:col-start-1 md:row-start-2 lg:col-start-2">

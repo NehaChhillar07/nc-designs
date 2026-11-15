@@ -1,4 +1,5 @@
-// Work with me: the sentence hero. Each "stuck on" answer deals its proof
+// Work with me: the sentence hero. Untouched, it cycles its answers; once
+// the visitor picks, it stays put. Each "stuck on" answer deals its proof
 // (with its source), the booking link carries the finished sentence, the
 // blanks open a themed listbox that works from the keyboard, and reduced motion still swaps the proof.
 //   node scripts/site-check/interact-work-with-me.mjs
@@ -16,7 +17,7 @@ async function pick(page, blank, option) {
     await opt.click();
     await wait(900);
 }
-const proof = (page) => page.evaluate(() => document.querySelector("[aria-live=polite] figure")?.innerText ?? "");
+const proof = (page) => page.evaluate(() => document.querySelector("[data-proof] figure")?.innerText ?? "");
 const book = (page) => page.evaluate(() => decodeURIComponent([...document.querySelectorAll("a")].find((a) => a.href.includes("cal.com"))?.href ?? ""));
 
 const browser = await puppeteer.launch({ headless: true });
@@ -31,11 +32,22 @@ for (const [w, reduce] of [[1440, false], [390, false], [1440, true]]) {
     await page.goto(`${BASE}/work-with-me`, { waitUntil: "networkidle0", timeout: 120000 });
 
     r.ok(`${tag}: one h1, the page's subject`, (await page.evaluate(() => [...document.querySelectorAll("h1")].map((h) => h.textContent))).join() === "freelance product design · for founders building AI products");
-    r.ok(`${tag}: starts on onboarding, with its source`, (await proof(page)).includes("+48%") && (await proof(page)).includes("all 10 migrated clients"));
+    // Untouched, it shows the answers off on its own (not under reduced motion).
+    await page.evaluate(() => document.querySelector("[data-proof]").scrollIntoView({ block: "center" }));
+    if (w >= 768) await page.mouse.move(2, 2); // phones have no hover; a mouse there would pause it
+    const first = await proof(page);
+    r.ok(`${tag}: shows a proof with its source`, first.includes(" · ") && first.includes("read how"));
+    await wait(5200);
+    const later = await proof(page);
+    if (reduce) r.ok(`${tag}: stays still on its own`, later === first);
+    else r.ok(`${tag}: the next answer and its proof come round on their own`, later !== first && (await page.evaluate(() => document.querySelector('[aria-controls="wwm-stuck-list"]').textContent)).length > 0);
     await pick(page, "wwm-stuck", "getting people to finish");
     r.ok(`${tag}: the panel closes after a choice`, !(await page.$("#wwm-stuck-list")));
     r.ok(`${tag}: "getting people to finish" deals the flashcard proof`, (await proof(page)).includes("20% → 80%") && (await proof(page)).includes("flashcard builder"));
     r.ok(`${tag}: the booking note is the finished sentence`, (await book(page)).includes("notes=i'm building an AI product for teams at work, and i'm stuck on getting people to finish."));
+    const picked = await proof(page);
+    await wait(5200);
+    r.ok(`${tag}: after a pick, it stays on the visitor's answer`, (await proof(page)) === picked);
 
     if (!reduce && w === 1440) {
         // Keyboard: Tab to the third blank, open it, move, choose, focus returns.
@@ -74,7 +86,7 @@ for (const [w, reduce] of [[1440, false], [390, false], [1440, true]]) {
         for (const label of ids) {
             await pick(page, "wwm-stuck", label);
             const ok = await page.evaluate(() => {
-                const f = document.querySelector("[aria-live=polite] figure");
+                const f = document.querySelector("[data-proof] figure");
                 const img = f?.querySelector("img");
                 return !!img && img.complete && img.naturalWidth > 0 && f.innerText.includes("·") && f.innerText.includes("read how");
             });
