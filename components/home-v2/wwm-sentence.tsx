@@ -203,7 +203,7 @@ function ProofPrint({ p }: { p: Stuck }) {
     return (
         <figure className="relative bg-[#f7f3ec] p-2.5 pb-0 shadow-[0_30px_50px_-30px_rgba(60,10,12,0.6)]">
             {img ? (
-                <span className="relative block overflow-hidden bg-[#1a1412]" style={{ aspectRatio: img.ratio }}>
+                <span className="relative block overflow-hidden bg-[#f7f3ec]" style={{ aspectRatio: img.ratio }}>
                     {img.crop ? (
                         // A cut-out of a larger screenshot (in % of the image).
                         <Image
