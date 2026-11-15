@@ -188,14 +188,6 @@ function Blank({
     );
 }
 
-// A region of a larger screenshot, in % of the image.
-const cropStyle = (c: { x: number; y: number; w: number; h: number }) => ({
-    width: `${10000 / c.w}%`,
-    left: `${(-100 * c.x) / c.w}%`,
-    top: `${(-100 * c.y) / c.h}%`,
-    height: "auto",
-});
-
 // The proof, as a print: the real work (or, with no screen to show, the
 // result alone), the result stamped across it, and where it comes from.
 function ProofPrint({ p }: { p: Stuck }) {
@@ -204,20 +196,7 @@ function ProofPrint({ p }: { p: Stuck }) {
         <figure className="relative bg-[#f7f3ec] p-2.5 pb-0 shadow-[0_30px_50px_-30px_rgba(60,10,12,0.6)]">
             {img ? (
                 <span className="relative block overflow-hidden bg-[#f7f3ec]" style={{ aspectRatio: img.ratio }}>
-                    {img.crop ? (
-                        // A cut-out of a larger screenshot (in % of the image).
-                        <Image
-                            src={img.src}
-                            alt={img.alt}
-                            width={2458}
-                            height={1720}
-                            sizes="(min-width: 768px) 900px, 100vw"
-                            className="absolute max-w-none"
-                            style={cropStyle(img.crop)}
-                        />
-                    ) : (
-                        <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 440px, 100vw" className="object-cover" style={{ objectPosition: img.position }} />
-                    )}
+                    <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 440px, 100vw" loading="eager" fetchPriority="high" className="object-cover" style={{ objectPosition: img.position }} />
                 </span>
             ) : (
                 <span className="grid aspect-[4/3] place-items-center border border-dashed border-[var(--v2-rule)]">
@@ -315,8 +294,11 @@ export function SentenceHero() {
                 <AnimatePresence mode="popLayout" initial={false}>
                     <motion.div
                         key={stuck.id}
-                        initial={reduce ? { opacity: 0 } : { opacity: 0, x: 60, y: -20, rotate: 8 }}
-                        animate={{ opacity: 1, x: 0, y: 0, rotate: reduce ? 0 : 2 }}
+                        // Dealt in a touch smaller and barely tilted: a print that
+                        // arrived larger would count as a new "largest paint" and
+                        // keep the page's load time ticking while it cycles.
+                        initial={reduce ? { opacity: 0 } : { opacity: 0, x: 28, y: -10, rotate: 2, scale: 0.94 }}
+                        animate={{ opacity: 1, x: 0, y: 0, rotate: reduce ? 0 : 2, scale: 1 }}
                         exit={reduce ? { opacity: 0 } : { opacity: 0, x: -40, y: 30, rotate: -6, transition: { duration: 0.3 } }}
                         transition={{ duration: reduce ? 0.25 : 0.6, ease: EASE }}
                         className="mx-auto max-w-[440px]"

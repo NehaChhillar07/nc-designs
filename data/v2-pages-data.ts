@@ -192,7 +192,8 @@ export const v2Pages = {
                     source: "flashcard builder · live on 10 enterprise clients",
                     href: "/case-study/flashcard-training",
                     link: "read how",
-                    image: { src: "/work/flashcard/hf-cards.png", alt: "The real cover card of a live training pack, client logo blurred", crop: { x: 30.75, y: 15.1, w: 39, h: 67.4 }, ratio: (2458 * 39) / (1720 * 67.4) },
+                    // 4:3 like every print, so no proof is ever bigger than the one before.
+                    image: { src: "/work/flashcard/hf-cards.png", alt: "The real cover card of a live training pack, client logo blurred", position: "center 45%", ratio: 4 / 3 },
                 },
                 {
                     id: "acting",
