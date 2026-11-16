@@ -266,7 +266,7 @@ export const v2Pages = {
         },
         availability: "open to freelance projects and full-time roles.",
         cta: {
-            book: "book a call",
+            book: "schedule a call",
             note: "thirty minutes. no deck needed.",
             email: "or email me",
             emailSubject: "Project inquiry",
@@ -286,11 +286,11 @@ export const v2Pages = {
 
     connect: {
         heading: "say hi.",
-        lead: "the fastest way to reach me is email. a call works too.",
+        lead: "the fastest way to reach me is email. or schedule a call.",
         close: "close",
         copyHint: "click to copy",
         copied: "copied",
-        call: "book a call",
+        call: "schedule a call",
         callNote: "thirty minutes, no deck needed",
         linkedin: "linkedin",
         resume: "resume",

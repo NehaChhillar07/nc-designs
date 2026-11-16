@@ -131,7 +131,7 @@ export const homeV2Data = {
             // Under the card in the phone deck; the print already names the work.
             client: "for a leading UAE bank",
             meta: "under NDA · 2026",
-            open: "ask me about it on a call",
+            open: "ask me about it",
             desk: { desktop: { x: 63, y: 50, w: 185, r: 7 }, phone: { x: 2, y: 54, w: 140, r: -5 } },
         },
     },
@@ -330,7 +330,7 @@ export const homeV2Data = {
         pill: "say hi",
         copyHint: "click to copy",
         copied: "copied",
-        call: "book a call",
+        call: "schedule a call",
         linkedin: "linkedin",
         github: "github",
         workWithMe: "work with me",
