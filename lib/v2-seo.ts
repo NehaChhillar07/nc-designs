@@ -30,6 +30,10 @@ export type CardSlug =
 
 export const ogImage = (slug: CardSlug) => `/og/v2/${slug}.png`;
 
+// Google wants a full datetime with a timezone, not a bare date. The essays
+// store "2026-07-30"; they were published in India, so midnight IST.
+const withTime = (date: string) => (date.includes("T") ? date : `${date}T00:00:00+05:30`);
+
 export function v2Metadata({
     title,
     description,
@@ -60,7 +64,7 @@ export function v2Metadata({
             description,
             url,
             images: [image],
-            ...(type === "article" ? { type, publishedTime, authors: [AUTHOR] } : { type }),
+            ...(type === "article" ? { type, publishedTime: publishedTime && withTime(publishedTime), authors: [AUTHOR] } : { type }),
         },
         twitter: { card: "summary_large_image", title, description, images: [image.url] },
     };
@@ -100,7 +104,7 @@ export function articleLd({ headline, description, path, card, datePublished }: 
         headline,
         description,
         image: [abs(ogImage(card))],
-        datePublished,
+        datePublished: withTime(datePublished),
         mainEntityOfPage: abs(path),
         author: { "@type": "Person", name: AUTHOR, url: SITE_URL },
     };
