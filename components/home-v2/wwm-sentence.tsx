@@ -205,7 +205,7 @@ function ProofPrint({ p }: { p: Stuck }) {
             )}
             <figcaption className="px-1 pb-3 pt-4">
                 <span className="v2-mono block text-[11px] leading-snug text-[var(--v2-muted)]">{p.source}</span>
-                <Link href={p.href} className="v2-mono v2-link mt-2 inline-block text-[12px]">
+                <Link href={p.href} prefetch={false} className="v2-mono v2-link mt-2 inline-block text-[12px]">
                     {p.link} →
                 </Link>
             </figcaption>
