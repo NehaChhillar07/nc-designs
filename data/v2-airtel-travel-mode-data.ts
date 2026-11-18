@@ -14,7 +14,6 @@
 
 import { airtelData as at } from "@/data/airtel-travel-mode-data";
 import type { Shot } from "@/data/v2-human-firewall-data";
-import { humanFirewallCaseStudyData as hf } from "@/data/human-firewall-data";
 import { SITE_URL } from "@/lib/site";
 
 // Captures of the fixed prototype, taken by tools/capture_case_study.mjs.
@@ -386,10 +385,12 @@ export const atV2 = {
 
     next: {
         label: "next case study",
-        title: "Human Firewall",
-        line: "a 10-year-old security platform, rebuilt AI-native. admins launch without calling support",
-        href: "/case-study/human-firewall",
-        shot: { src: hf.hero.scrollHero.media, alt: "", w: 3246, h: 1830, bar: "human firewall" } satisfies Shot,
+        // unsaid, not the Infosec studies: those are behind a passcode
+        // (lib/locked.ts), and this page is public.
+        title: "unsaid",
+        line: "an anonymous confessions app, idea to live, solo, in three weeks",
+        href: "/case-study/unsaid",
+        shot: { src: "/work/unsaid/home-dark.png", alt: "", w: 796, h: 1731, bar: "unsaid" } satisfies Shot,
     },
 };
 

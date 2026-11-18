@@ -6,7 +6,7 @@
 // stack (built in layers), deal (the admin ships). Every conclusion is in the
 // text, so the page reads the same without touching a card.
 
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import Link from "next/link";
 
 import { GRID } from "@/components/home-v2/grid";

@@ -140,9 +140,9 @@ export const eCrimeHubCaseStudyData: eCrimeHubData = {
         heading: "My role",
         body: "Led the end-to-end design of the public website, working within strict Dubai Police brand, security, and accessibility guidelines. Responsible for information architecture, core user flows, visual direction, and overall usability under tight timelines.",
         highlights: ["information architecture", "core user flows", "visual direction"],
-        iaImage: "/work/2nd-case study/IA.png",
+        iaImage: "/work/locked/2nd-case study/IA.png",
         iaImageAlt: "Information Architecture Diagram",
-        userFlowImage: "/work/2nd-case study/user flow.png",
+        userFlowImage: "/work/locked/2nd-case study/user flow.png",
         userFlowImageAlt: "User Flow Diagram",
         visualDirectionImage: "",
         visualDirectionImageAlt: "",
@@ -165,18 +165,18 @@ export const eCrimeHubCaseStudyData: eCrimeHubData = {
             {
                 title: "Reporting-first experience",
                 body: "Clicking 'Report' redirects the user to Dubai Police's official reporting portal: a deliberate choice to keep formal reports within the government's own system rather than duplicating infrastructure. Users who describe an issue to the AI chatbot trigger an automatic escalation to the Dubai Police team, ensuring critical threats surface fast even without a formal report.",
-                image: "/work/2nd-case study/passwords-page.png",
+                image: "/work/locked/2nd-case study/passwords-page.png",
                 imageAlt: "Education content page",
             },
             {
                 title: "Education at scale",
                 body: "Cybersecurity content was structured into clear, scannable topics to make complex risks understandable for non-technical users.",
-                video: "/work/2nd-case study/content-demo.mp4",
+                video: "/work/locked/2nd-case study/content-demo.mp4",
             },
             {
                 title: "AI-powered cyber assistant",
                 body: "A chatbot with a Dubai Police officer mascot answers public questions about cybersecurity risks conversationally. Content topics and guardrails were defined through structured prompting rules. The bot stays within approved education topics. When a citizen reports a suspicious email or phone number, the AI system validates it in the backend and, if confirmed, blocks the threat city-wide. One person's report protects millions.",
-                video: "/work/2nd-case study/bot.mp4",
+                video: "/work/locked/2nd-case study/bot.mp4",
             },
         ],
     },
@@ -188,17 +188,17 @@ export const eCrimeHubCaseStudyData: eCrimeHubData = {
         philosophy: "Rather than designing dozens of unique pages, the focus was on three core visual templates. All remaining pages reuse these templates, with content dynamically replacing visuals while preserving hierarchy, clarity, and tone.",
         images: [
             {
-                src: "/work/2nd-case study/layout.svg",
+                src: "/work/locked/2nd-case study/layout.svg",
                 alt: "Visual system layout",
                 annotation: "Three core templates: Homepage, Topic pages (L1/L2), and Content pages (L3)"
             },
             {
-                src: "/work/2nd-case study/content.svg",
+                src: "/work/locked/2nd-case study/content.svg",
                 alt: "Level-1 page template",
                 annotation: "Content-heavy L3 pages use consistent layout for easy comprehension"
             },
             {
-                src: "/work/2nd-case study/illustration.svg",
+                src: "/work/locked/2nd-case study/illustration.svg",
                 alt: "Level-2/3 content template",
                 annotation: "AI-generated illustrations within Dubai Police brand guidelines"
             },
@@ -233,7 +233,7 @@ export const eCrimeHubCaseStudyData: eCrimeHubData = {
         officialLaunch: {
             body: "The platform was officially introduced through a public launch aligned with Dubai Police's cybersecurity initiatives. The focus was to establish trust, visibility, and a clear path for citizens to report and understand cybercrime.",
             media: {
-                src: "/work/2nd-case study/launched.jpeg",
+                src: "/work/locked/2nd-case study/launched.jpeg",
                 alt: "Official launch event",
             },
         },
@@ -244,9 +244,9 @@ export const eCrimeHubCaseStudyData: eCrimeHubData = {
                 "QR-led entry points connecting offline audiences to the platform",
             ],
             images: [
-                { src: "/work/2nd-case study/1.jpeg", alt: "Awareness campaign 1" },
-                { src: "/work/2nd-case study/2.jpeg", alt: "Awareness campaign 2" },
-                { src: "/work/2nd-case study/3.jpeg", alt: "Awareness campaign 3" },
+                { src: "/work/locked/2nd-case study/1.jpeg", alt: "Awareness campaign 1" },
+                { src: "/work/locked/2nd-case study/2.jpeg", alt: "Awareness campaign 2" },
+                { src: "/work/locked/2nd-case study/3.jpeg", alt: "Awareness campaign 3" },
             ],
         },
         ongoingEngagement: {

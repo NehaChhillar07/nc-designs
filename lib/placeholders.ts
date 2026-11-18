@@ -19,8 +19,10 @@ export const VIDEO_URL = "{{VIDEO_URL}}";
 // sample quotes so the layout can be judged. Sample copy must never ship.
 export const TESTIMONIAL_PM =
     "I've worked with designers who need a brief for everything. Neha finds the problem herself, shows up with a working version, and defends her calls with what users said, not with taste. Rare.";
+// "[training]" stands in for the product's name: the Infosec work is under a
+// passcode (lib/locked.ts), so public pages never name it.
 export const TESTIMONIAL_ENG =
-    "Honestly the first time she sent me a prototype I thought some dev had helped her. It was working code, proper states, same tokens as the Figma file. We shipped the flashcard builder on top of her front end instead of starting over. Never had that with a designer before.";
+    "Honestly the first time she sent me a prototype I thought some dev had helped her. It was working code, proper states, same tokens as the Figma file. We shipped the [training] builder on top of her front end instead of starting over. Never had that with a designer before.";
 
 export function isUnreplaced(value: string): boolean {
     return /^\{\{[A-Z0-9_]+\}\}$/.test(value.trim());

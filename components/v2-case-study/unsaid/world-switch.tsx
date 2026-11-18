@@ -6,7 +6,7 @@
 // the server markup; the hidden one is aria-hidden.
 
 import { motion } from "motion/react";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import { useState } from "react";
 
 import { EASE } from "@/components/home-v2/motion";

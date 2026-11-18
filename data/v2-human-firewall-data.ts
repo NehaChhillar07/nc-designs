@@ -1,8 +1,8 @@
-// Human Firewall case study 2.0 (/case-study/human-firewall).
+// Human Firewall case study 2.0 (/case-study/security-platform).
 //
 // The story is NOT rewritten here. Every string comes from the live case
 // study: data/human-firewall-data.ts (imported, never retyped) plus the few
-// strings that live inside components/case-study/human-firewall-case-study.tsx
+// strings that live inside components/case-study/security-platform-case-study.tsx
 // (copied verbatim below, marked "from the component").
 //
 // The only edits are the approved slips, each marked "SLIP n" and listed in
@@ -12,9 +12,9 @@
 import { humanFirewallCaseStudyData as hf } from "@/data/human-firewall-data";
 import { SITE_URL } from "@/lib/site";
 
-const IMG = "/work/1st-case study";
+const IMG = "/work/locked/1st-case study";
 // The flashcard cover with the client's logo blurred.
-const CARDS = "/work/flashcard/hf-cards.png";
+const CARDS = "/work/locked/flashcard/hf-cards.png";
 
 // A print on the desk. With `video`, `src` is the poster frame and the clip
 // plays muted while on screen (not at all under reduced motion).
@@ -28,7 +28,7 @@ export const hfV2 = {
         description:
             "Rebuilding a 10-year-old security platform into an AI-native one, as the only designer.",
         // Same story as the live page, so search engines are pointed there.
-        canonical: `${SITE_URL}/case-study/human-firewall`,
+        canonical: `${SITE_URL}/case-study/security-platform`,
     },
 
     // Chapter labels are the live page's section labels (from the component).
@@ -200,7 +200,7 @@ export const hfV2 = {
                 bar: "Flashcard Training",
             },
         ] satisfies Shot[],
-        link: { text: "See how the training builder was designed", href: "/case-study/flashcard-training" }, // from the component
+        link: { text: "See how the training builder was designed", href: "/case-study/microlearning" }, // from the component
     },
 
     migration: {
@@ -263,7 +263,7 @@ export const hfV2 = {
         label: "next case study",
         title: "Flashcard Builder",
         line: "training completion from 20% to 80%. engineering built on my prototype",
-        href: "/case-study/flashcard-training",
+        href: "/case-study/microlearning",
         shot: { src: CARDS, alt: "", w: 2458, h: 1720, bar: "flashcard builder" } satisfies Shot,
     },
 };

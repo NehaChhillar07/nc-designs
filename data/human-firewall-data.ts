@@ -28,7 +28,7 @@ export const humanFirewallCaseStudyData = {
             title: "Human Firewall",
             date: "2025 to Q1 2026",
             hint: "Scroll to expand",
-            media: "/work/1st-case study/hero-image.png",
+            media: "/work/locked/1st-case study/hero-image.png",
             mediaAlt: "Human Risk Index dashboard: risk trend, phishing and training stats, and module overview",
             background: "/hero-gradient.avif",
         },

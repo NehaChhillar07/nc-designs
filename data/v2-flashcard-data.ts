@@ -1,9 +1,9 @@
-// Flashcard Builder case study 2.0 (/case-study/flashcard-training).
+// Flashcard Builder case study 2.0 (/case-study/microlearning).
 //
 // The story is not rewritten here: its claims, decisions, numbers and order
 // are the live study's. The body copy is shortened (TRIM, approved by Neha);
 // every other string comes from the live case study: data/flashcard-training-data.ts (imported, never retyped) plus the few
-// strings that live inside components/case-study/flashcard-training-case-study.tsx
+// strings that live inside components/case-study/microlearning-case-study.tsx
 // and its interaction components (copied verbatim below, marked "from the
 // component").
 //
@@ -17,7 +17,7 @@ import type { Shot } from "@/data/v2-human-firewall-data";
 import { SITE_URL } from "@/lib/site";
 
 // The real learner cover card, with the client's logo blurred.
-const CARDS = "/work/flashcard/hf-cards.png";
+const CARDS = "/work/locked/flashcard/hf-cards.png";
 
 // The cards the decks deal. One shape for every deck on the page.
 export type DeckCard =
@@ -88,7 +88,7 @@ export const fcV2 = {
         title: "Flashcard Builder · a case study by Neha Chhillar",
         description: fc.hero.subtitle,
         // Same story as the live page, so search engines are pointed there.
-        canonical: `${SITE_URL}/case-study/flashcard-training`,
+        canonical: `${SITE_URL}/case-study/microlearning`,
     },
 
     // Chapter labels are the live page's section labels (from the component).
@@ -233,7 +233,7 @@ export const fcV2 = {
     whereItIs: {
         ...fc.whereItIs,
         body: TRIM.whereItIs,
-        crossLinkHref: "/case-study/human-firewall",
+        crossLinkHref: "/case-study/security-platform",
         outcome: {
             prefix: "~",
             value: 80,
@@ -263,8 +263,8 @@ export const fcV2 = {
         label: "next case study",
         title: "eCrime Hub",
         line: "1.42 million visitors in its first year, for dubai police. every report click alerts a security team",
-        href: "/case-study/ecrime-hub",
-        shot: { src: "/work/ecrime-hub/hero-poster.jpg", alt: "", w: 1600, h: 852, bar: "ecrime hub" } satisfies Shot,
+        href: "/case-study/cybercrime-portal",
+        shot: { src: "/work/locked/ecrime-hub/hero-poster.jpg", alt: "", w: 1600, h: 852, bar: "ecrime hub" } satisfies Shot,
     },
 };
 

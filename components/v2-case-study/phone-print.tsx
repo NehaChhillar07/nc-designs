@@ -5,7 +5,7 @@
 // captures (unsaid, Airtel), where PrintFigure's wide frame doesn't fit.
 // A recording plays muted while on screen; reduced motion shows its poster.
 
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 
 import { cn } from "@/lib/utils";
 

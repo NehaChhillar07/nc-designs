@@ -314,7 +314,7 @@ export const flashcardTrainingCaseStudyData = {
             "It started as its own product, designed and built end to end, and the engineering team brought the code directly into HF3.",
         ],
         crossLinkText: "This format now closes the loop inside Human Firewall",
-        crossLinkHref: "/case-study/human-firewall",
+        crossLinkHref: "/case-study/security-platform",
         pullQuote: "The work moved from a service queue to the customer. That was always the real design.",
     },
 

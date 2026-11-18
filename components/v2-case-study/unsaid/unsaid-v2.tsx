@@ -5,7 +5,7 @@
 // once. One rule drives the system (nobody can know it's you), and the
 // hardest decision (what a stranger may say) is the moment the reader tries.
 
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import Link from "next/link";
 import { Fragment } from "react";
 

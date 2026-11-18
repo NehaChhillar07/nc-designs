@@ -7,7 +7,7 @@
 // state's caption is announced politely.
 
 import { motion } from "motion/react";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import { useState } from "react";
 
 import { EASE } from "@/components/home-v2/motion";

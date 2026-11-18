@@ -7,7 +7,7 @@
 // the arrival (chapter 05): the banner and the screen it opens, connected or
 // not, switched together.
 
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import Link from "next/link";
 
 import { GRID } from "@/components/home-v2/grid";

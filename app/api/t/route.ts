@@ -1,5 +1,7 @@
 import { put } from "@vercel/blob";
 
+import { rateLimiter, sameOrigin } from "@/lib/request-guards";
+
 // Receives one time-on-page beacon from components/time-tracker.tsx.
 // All the data rides in the blob's pathname ("/" becomes "|"), so the
 // stats route can aggregate from list() calls alone without fetching
@@ -15,34 +17,7 @@ import { put } from "@vercel/blob";
 //   stronger version.
 
 const MAX_BODY = 1024;
-const WINDOW_MS = 60_000;
-const MAX_PER_WINDOW = 20;
-const hits = new Map<string, { n: number; start: number }>();
-
-function sameOrigin(req: Request): boolean {
-  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
-  const from = req.headers.get("origin") ?? req.headers.get("referer");
-  if (!host || !from) return false;
-  try {
-    return new URL(from).host === host;
-  } catch {
-    return false;
-  }
-}
-
-function limited(req: Request): boolean {
-  const ip = req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  const now = Date.now();
-  const h = hits.get(ip);
-  if (!h || now - h.start > WINDOW_MS) {
-    hits.set(ip, { n: 1, start: now });
-    // Keep the map small: drop stale entries now and then.
-    if (hits.size > 5000) for (const [k, v] of hits) if (now - v.start > WINDOW_MS) hits.delete(k);
-    return false;
-  }
-  h.n += 1;
-  return h.n > MAX_PER_WINDOW;
-}
+const limited = rateLimiter({ windowMs: 60_000, max: 20 });
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return new Response(null, { status: 403 });

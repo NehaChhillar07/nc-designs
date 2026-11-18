@@ -8,7 +8,7 @@
 // arrives already apart.
 
 import { motion, useInView } from "motion/react";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import { useRef } from "react";
 
 import { EASE } from "@/components/home-v2/motion";

@@ -8,7 +8,7 @@
 // motion (the buttons are always in the server markup).
 
 import { AnimatePresence, motion, Reorder } from "motion/react";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import { useState } from "react";
 
 import { useFinePointer } from "@/components/home-v2/motion";

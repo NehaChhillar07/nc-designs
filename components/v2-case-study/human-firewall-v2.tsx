@@ -4,7 +4,7 @@
 // are the live case study's; only the staging is new.
 
 import { motion } from "motion/react";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import Link from "next/link";
 
 import { GRID } from "@/components/home-v2/grid";

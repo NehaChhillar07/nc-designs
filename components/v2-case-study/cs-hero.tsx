@@ -6,7 +6,7 @@
 // transform, not a scroll-jack: the page scrolls normally the whole time).
 
 import { motion, useScroll, useTransform } from "motion/react";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import { useRef } from "react";
 
 import { GRID } from "@/components/home-v2/grid";

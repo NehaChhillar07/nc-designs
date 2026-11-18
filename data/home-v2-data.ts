@@ -37,6 +37,9 @@ export type WorkRow = {
     desk: DeskPlacement;
     // Pile members only.
     fan?: DeskFan;
+    // Behind the passcode (lib/locked.ts): it shows face down, as a redacted
+    // print with its generic name and result, never its screens. thumb is "".
+    locked?: { line: string; result: string };
 };
 
 // The current role. The client stays unnamed until Neha confirms the NDA
@@ -84,6 +87,11 @@ export const homeV2Data = {
         // Read by assistive tech and shown as the cursor tag over a piece.
         pieceHint: "drag, or click to open",
         open: "open case study",
+        // Locked work (lib/locked.ts): its print lies face down, and opening it
+        // asks for the passcode.
+        lockedStamp: "under NDA",
+        lockedMeta: "under NDA · passcode",
+        lockedOpen: "open with the passcode",
         // Arrow keys nudge a focused piece; Shift moves it further.
         keysHint: "arrow keys move it. enter opens it.",
         note: {
@@ -152,7 +160,7 @@ export const homeV2Data = {
         note: "my prototypes are real code, so the user tests are real too.",
         // Phones only: two scannable lines instead of the bio paragraph.
         currently: { label: "currently", text: `${COMPANY} · wholesale banking, bfsi` },
-        previously: { label: "previously", text: "first designer at two companies · human firewall" },
+        previously: { label: "previously", text: "first designer at two companies · enterprise security" },
         // The role she wants next (Neha, 2026-11-16). Shown on home, the resume and work-with-me.
         lookingFor: { label: "looking for", text: "product designer and product builder roles, with an eye for the whole user and product experience" },
         seeWork: "see the work",
@@ -165,8 +173,8 @@ export const homeV2Data = {
             // Phones only.
             short: "before that, first designer at two companies.",
             before: "before that, first designer at two companies. i rebuilt",
-            linkText: "human firewall",
-            linkHref: "/case-study/human-firewall",
+            linkText: "a 10-year-old security platform",
+            linkHref: "/case-study/security-platform",
             // "solo" read as no team; she was the only designer, with 1 PM and 8 engineers.
             after: "as an AI-native platform, as the only designer. it serves 100+ enterprise clients.",
         },
@@ -201,27 +209,31 @@ export const homeV2Data = {
         deckNext: "next project",
         rows: [
             {
-                id: "human-firewall",
-                name: "Human Firewall",
+                // Public names only from here: the real names live inside the
+                // locked studies (lib/locked.ts).
+                id: "security-platform",
+                name: "security platform",
                 outcome: "admins launch without calling support. engagement +48%",
                 status: "shipped",
                 year: "2025–26",
-                href: "/case-study/human-firewall",
-                thumb: "/work/thumbs/human-firewall.png",
-                thumbAlt: "Human Risk Index dashboard",
+                href: "/case-study/security-platform",
+                thumb: "",
+                thumbAlt: "",
+                locked: { line: "AI-native enterprise security", result: "engagement +48%" },
                 readingTime: "8 min",
                 tier: "featured",
                 desk: { desktop: { x: 52, y: 5, w: 400, r: -3 }, phone: { x: 3, y: 0, w: 220, r: -3 } },
             },
             {
-                id: "flashcard-training",
-                name: "Flashcard Builder",
+                id: "microlearning",
+                name: "microlearning builder",
                 outcome: "training completion from 20% to 80%. engineering built on my prototype",
                 status: "shipped",
                 year: "2025",
-                href: "/case-study/flashcard-training",
-                thumb: "/work/flashcard/hf-cards.png", // client logo blurred
-                thumbAlt: "Flashcard training cards",
+                href: "/case-study/microlearning",
+                thumb: "",
+                thumbAlt: "",
+                locked: { line: "security training people finish", result: "completion 20% → 80%" },
                 readingTime: "6 min",
                 tier: "featured",
                 desk: { desktop: { x: 80, y: 30, w: 250, r: 4 }, phone: { x: 47, y: 33, w: 170, r: 4 } },
@@ -255,15 +267,16 @@ export const homeV2Data = {
                 fan: { desktop: { dx: 0, dy: -6, r: 1 }, phone: { dx: 0, dy: -4, r: 1 } },
             },
             {
-                id: "ecrime-hub",
-                name: "eCrime Hub",
+                id: "cybercrime-portal",
+                name: "cybercrime portal",
                 // "<3 clicks, down from 6+" waits for a source (see the v2 study's notes).
-                outcome: "1.42 million visitors in its first year, for dubai police. every report click alerts a security team",
+                outcome: "1.42 million visitors in its first year, for a government client. every report click alerts a security team",
                 status: "client",
                 year: "2025",
-                href: "/case-study/ecrime-hub",
-                thumb: "/work/thumbs/ecrime-hub.png",
-                thumbAlt: "eCrime Hub website",
+                href: "/case-study/cybercrime-portal",
+                thumb: "",
+                thumbAlt: "",
+                locked: { line: "public reporting, government client", result: "1.42M visitors, year one" },
                 readingTime: "4 min",
                 tier: "more",
                 desk: { desktop: { x: 74.2, y: 66, w: 170, r: 6 }, phone: { x: 32, y: 80, w: 112, r: 6 } },
@@ -279,7 +292,7 @@ export const homeV2Data = {
             {
                 line: "i start with the problem, not the screen.",
                 receipt: "low compromise meant low engagement, not low risk",
-                href: "/case-study/human-firewall",
+                href: "/case-study/security-platform",
             },
             {
                 line: "my calls come with evidence, not taste.",
@@ -288,8 +301,8 @@ export const homeV2Data = {
             },
             {
                 line: "i test ideas as working software, so the team learns before it builds.",
-                receipt: "engineering shipped the flashcard builder on my front end",
-                href: "/case-study/flashcard-training",
+                receipt: "engineering shipped the microlearning builder on my front end",
+                href: "/case-study/microlearning",
             },
             {
                 line: "i own the outcome, end to end.",
@@ -323,7 +336,7 @@ export const homeV2Data = {
                     "Neha finds the problem herself, shows up with a working version, and defends her calls with what users said, not with taste. Rare.",
                 name: "Kumar Deepam",
                 role: "product manager",
-                team: "human firewall",
+                team: "security platform",
                 avatar: "/testimonials/kumar.png",
             },
             {
@@ -331,7 +344,7 @@ export const homeV2Data = {
                 excerpt: "It was working code, proper states, same tokens as the Figma file.",
                 name: "Deepanshu Sharma",
                 role: "senior full stack engineer",
-                team: "human firewall",
+                team: "security platform",
                 avatar: "/testimonials/deepanshu.png",
             },
         ],
