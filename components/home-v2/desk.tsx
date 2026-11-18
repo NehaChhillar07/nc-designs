@@ -443,6 +443,9 @@ function Piece({
     const fine = useFinePointer();
     const desktop = useIsDesktop();
     const { setCursor, resetCursor } = useCursor();
+    // A click opens the study and unmounts the piece without a pointerleave:
+    // clear its cursor tag on the way out.
+    useEffect(() => resetCursor, [resetCursor]);
     const controls = useDragControls();
     const home = desktop ? spec.placement.desktop : spec.placement.phone;
 
