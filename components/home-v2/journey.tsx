@@ -17,6 +17,7 @@ import { useRef } from "react";
 
 import { homeV2Data, type WorkRow } from "@/data/home-v2-data";
 import { v2Pages, type JourneyStop } from "@/data/v2-pages-data";
+import { useIsDesktop } from "@/lib/use-media-query";
 import { cn } from "@/lib/utils";
 
 import { Print } from "./desk";
@@ -132,7 +133,7 @@ function Stop({ stop, first }: { stop: JourneyStop; first: boolean }) {
                         <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-5 border-t border-[var(--v2-rule)] pt-5">
                             {stop.stats.map((s) => (
                                 <div key={s.label} className="flex flex-col-reverse">
-                                    <dt className="v2-mono mt-1 text-[11px] text-[var(--v2-muted)]">{s.label}</dt>
+                                    <dt className="v2-mono mt-1 text-[12px] text-[var(--v2-muted)]">{s.label}</dt>
                                     <dd className="v2-display text-[40px] leading-none text-[var(--v2-ink)]">
                                         <CountUp prefix={s.prefix} value={s.value} suffix={s.suffix} decimals={s.decimals} />
                                     </dd>
@@ -171,7 +172,10 @@ function StackedPrint({
     pass: MotionValue<number>;
     reduce: boolean;
 }) {
-    const a = reduce ? 0 : 70 * slot.depth;
+    // The drift belongs to the desktop stack. On a phone the prints sit in a
+    // flat grid, and a drifting print slid onto the next stop's label.
+    const desktop = useIsDesktop();
+    const a = reduce || !desktop ? 0 : 70 * slot.depth;
     const y = useTransform(pass, [0, 1], [a, -a]);
 
     return (
@@ -199,7 +203,7 @@ function StackedPrint({
                     </motion.span>
                     {/* On a phone the label sits under the print; in the desktop stack the prints
                         overlap, so it appears as a tag above the print on hover or focus. */}
-                    <span className="v2-mono mt-2 block text-[11px] text-[var(--v2-muted)] transition-[opacity,color] duration-200 group-hover:text-[var(--v2-oxblood)] md:absolute md:-top-7 md:left-0 md:mt-0 md:bg-[var(--v2-oxblood)] md:px-1.5 md:py-0.5 md:text-[var(--v2-paper)] md:opacity-0 md:group-hover:text-[var(--v2-paper)] md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
+                    <span className="v2-mono mt-2 block text-[12px] text-[var(--v2-muted)] transition-[opacity,color] duration-200 group-hover:text-[var(--v2-oxblood)] md:absolute md:-top-7 md:left-0 md:mt-0 md:bg-[var(--v2-oxblood)] md:px-1.5 md:py-0.5 md:text-[var(--v2-paper)] md:opacity-0 md:group-hover:text-[var(--v2-paper)] md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
                         {resume.readPrefix} · {row.readingTime}
                         <span aria-hidden> →</span>
                         <span className="sr-only">, {row.name}</span>

@@ -39,6 +39,7 @@ import { useCursor } from "@/components/ui/cursor-context";
 import { homeV2Data, type DeskFan, type DeskPlacement, type WorkRow } from "@/data/home-v2-data";
 import { CAL_LINK, resolveToken } from "@/lib/placeholders";
 import { useIsDesktop } from "@/lib/use-media-query";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { cn } from "@/lib/utils";
 
 import { useFinePointer } from "./motion";
@@ -202,6 +203,11 @@ export function Desk({ className }: { className?: string }) {
     const [selected, setSelected] = useState<string | null>(null);
     // Which polaroid variant is showing. Kept here so it survives a tidy.
     const [look, setLook] = useState(0);
+    // The moving variant's clip. Null until someone presses pause or play;
+    // until then reduced motion decides (it shows the still).
+    const reduceMotion = useReducedMotionSafe();
+    const [clipChoice, setClipChoice] = useState<boolean | null>(null);
+    const clipPaused = clipChoice ?? reduceMotion;
     const [order, setOrder] = useState<string[]>([]);
     // Where each piece was left and how wide it was resized. Kept here, not in
     // the piece, because work pieces unmount while they sit in the list; this
@@ -303,13 +309,13 @@ export function Desk({ className }: { className?: string }) {
             meta: `${VARIANTS.length} variants`,
             render: (sel) => (
                 <span className="block bg-[#f7f3ec] p-1.5 pb-0">
-                    <PolaroidPhoto index={look} developed={sel} />
+                    <PolaroidPhoto index={look} developed={sel} paused={clipPaused} />
                     <span aria-live="polite" className="block px-1 py-2 text-[13px] leading-tight text-[var(--v2-ink)]" style={{ fontFamily: "var(--font-caveat), cursive" }}>
                         {VARIANTS[look].caption}
                     </span>
                 </span>
             ),
-            panel: <PolaroidPanel index={look} onChange={setLook} />,
+            panel: <PolaroidPanel index={look} onChange={setLook} paused={clipPaused} onPause={() => setClipChoice(!clipPaused)} />,
         },
     ];
 

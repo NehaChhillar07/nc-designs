@@ -7,18 +7,25 @@ import { useCursorOptional } from "./cursor-context";
 const CLICKABLE_SELECTOR =
   "a, button, [data-clickable], input[type='submit'], input[type='button'], [role='button']";
 
+// Text fields keep the native I-beam (globals.css); the custom one hides there.
+const TEXT_FIELD_SELECTOR =
+  "textarea, select, input:not([type='button']):not([type='submit']):not([type='checkbox']):not([type='radio']):not([type='range']), [contenteditable]:not([contenteditable='false'])";
+
 // Follow smoothing. 1 = locks to the pointer with no trail; lower = more trail.
 // 0.35 keeps a light, buttery follow without reading as laggy.
 const EASE = 0.35;
 
-// The custom cursor runs only with a fine pointer and no reduced-motion
-// preference. We read those via matchMedia through useSyncExternalStore so the
+// The custom cursor runs only with a fine pointer and no reduced-motion,
+// more-contrast or forced-colors preference (those users get their own
+// system cursor, which they may have enlarged or recoloured). We read those via matchMedia through useSyncExternalStore so the
 // value is SSR-safe and updates live if the user plugs in a mouse or toggles
 // their reduced-motion setting.
 function subscribeToEnvironment(onChange: () => void) {
   const queries = [
     window.matchMedia("(pointer: coarse)"),
     window.matchMedia("(prefers-reduced-motion: reduce)"),
+    window.matchMedia("(prefers-contrast: more)"),
+    window.matchMedia("(forced-colors: active)"),
   ];
   queries.forEach((q) => q.addEventListener("change", onChange));
   return () => queries.forEach((q) => q.removeEventListener("change", onChange));
@@ -30,7 +37,10 @@ function getEnabledSnapshot() {
     "ontouchstart" in window ||
     navigator.maxTouchPoints > 0;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  return !isTouch && !reducedMotion;
+  const moreContrast =
+    window.matchMedia("(prefers-contrast: more)").matches ||
+    window.matchMedia("(forced-colors: active)").matches;
+  return !isTouch && !reducedMotion && !moreContrast;
 }
 
 // Never active during SSR — keeps the native cursor until the client decides.
@@ -122,6 +132,8 @@ export function CustomCursor() {
     const handleOver = (e: MouseEvent) => {
       const target = e.target as Element | null;
       setIsHovering(!!target?.closest(CLICKABLE_SELECTOR));
+      // Over a text field the native I-beam shows (globals.css), so step aside.
+      el.style.visibility = target?.closest(TEXT_FIELD_SELECTOR) ? "hidden" : "";
     };
 
     const handleLeave = () => {

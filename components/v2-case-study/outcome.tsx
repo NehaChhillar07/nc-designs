@@ -27,7 +27,7 @@ export function Outcome({ primary, secondary = [] }: { primary: Figure; secondar
                     <div key={f.label} className={cn("flex flex-col-reverse", i > 0 && "md:border-l md:border-[var(--v2-rule)] md:pl-6")}>
                         <dt className="mt-2">
                             <span className="block text-[15px] text-[var(--v2-ink)]">{f.label}</span>
-                            <span className="v2-mono mt-1 block max-w-[60ch] text-[11px] text-[var(--v2-muted)]">{f.source}</span>
+                            <span className="v2-mono mt-1 block max-w-[60ch] text-[12px] text-[var(--v2-muted)]">{f.source}</span>
                         </dt>
                         <Value f={f} big={i === 0} />
                     </div>

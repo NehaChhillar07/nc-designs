@@ -350,7 +350,7 @@ export function AirtelV2() {
                                         <span className="v2-display block text-[24px] leading-tight text-[var(--v2-ink)]">{t.title}</span>
                                         <span className="mt-2 block text-[16px] leading-[1.6] text-[var(--v2-ink)]">{t.body}</span>
                                         <span className="mt-2 block text-[15px] leading-snug text-[var(--v2-muted)]">
-                                            <span className="v2-mono text-[11px] text-[var(--v2-oxblood)]">{measure.costLabel.toLowerCase()}:</span> {t.cost}
+                                            <span className="v2-mono text-[12px] text-[var(--v2-oxblood)]">{measure.costLabel.toLowerCase()}:</span> {t.cost}
                                         </span>
                                     </span>
                                 </li>

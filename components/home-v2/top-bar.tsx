@@ -14,7 +14,7 @@ import { useSpecMode } from "./spec-mode";
 const { topBar, footer } = homeV2Data;
 
 export function TopBar() {
-    const { on, toggle } = useSpecMode();
+    const { on, toggle, keyOn, toggleKey } = useSpecMode();
     const [connectOpen, setConnectOpen] = useState(false);
     // Stable, so the sheet's effect doesn't re-run (and refocus) on every render.
     const closeConnect = useCallback(() => setConnectOpen(false), []);
@@ -56,9 +56,21 @@ export function TopBar() {
                             />
                         </span>
                         {topBar.specToggle}
-                        <kbd className="hidden rounded-[3px] border border-current px-1 text-[10px] leading-[14px] md:inline">
-                            {topBar.specHint}
-                        </kbd>
+                    </button>
+                    {/* The S key, as its own small switch: "S off" when the shortcut
+                        is off. */}
+                    <button
+                        type="button"
+                        onClick={toggleKey}
+                        aria-pressed={keyOn}
+                        aria-label={topBar.specKeyLabel}
+                        title={keyOn ? topBar.specKeyTitle.on : topBar.specKeyTitle.off}
+                        className={cn(
+                            "-ml-3 hidden min-h-6 min-w-6 items-center justify-center text-[var(--v2-muted)] transition-colors hover:text-[var(--v2-ink)] md:inline-flex",
+                        )}
+                    >
+                        <kbd className="rounded-[3px] border border-current px-1 text-[12px] leading-[16px]">{topBar.specHint}</kbd>
+                        {!keyOn && <span className="ml-1">{topBar.specKeyOff}</span>}
                     </button>
                     <Link href={topBar.resumeHref} className="v2-link inline-flex min-h-11 items-center md:min-h-0">
                         {topBar.resume}

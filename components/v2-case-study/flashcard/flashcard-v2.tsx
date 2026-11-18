@@ -230,7 +230,7 @@ export function FlashcardV2() {
                                     <span className="block text-[15px] text-[var(--v2-ink)]">
                                         {o.label}, from {o.from}
                                     </span>
-                                    <span className="v2-mono mt-1 block max-w-[60ch] text-[11px] text-[var(--v2-muted)]">{o.source}</span>
+                                    <span className="v2-mono mt-1 block max-w-[60ch] text-[12px] text-[var(--v2-muted)]">{o.source}</span>
                                 </dt>
                                 <dd className="v2-display text-[clamp(6rem,15vw,13rem)] leading-[0.85] text-[var(--v2-oxblood)]">
                                     <CountUp value={o.value} prefix={o.prefix} suffix={o.suffix} />
@@ -241,7 +241,7 @@ export function FlashcardV2() {
                                 <div className="flex flex-col-reverse md:border-l md:border-[var(--v2-rule)] md:pl-6">
                                     <dt className="mt-2">
                                         <span className="block text-[15px] text-[var(--v2-ink)]">{am.label}</span>
-                                        <span className="v2-mono mt-1 block text-[11px] text-[var(--v2-muted)]">{am.source}</span>
+                                        <span className="v2-mono mt-1 block text-[12px] text-[var(--v2-muted)]">{am.source}</span>
                                     </dt>
                                     <dd className="v2-display text-[clamp(3rem,5vw,4.5rem)] leading-[0.85] text-[var(--v2-oxblood)]">{am.value}</dd>
                                 </div>

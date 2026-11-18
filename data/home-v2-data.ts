@@ -48,7 +48,7 @@ export const homeV2Data = {
     meta: {
         title: "Neha Chhillar · Product designer",
         description:
-            "Senior product designer for AI products. I find the problem worth solving, and prove the answer works with real users before engineering builds it.",
+            "Product designer and builder for AI products. I find the problem worth solving, and prove the answer works with real users before engineering builds it.",
         url: "/",
     },
 
@@ -59,11 +59,18 @@ export const homeV2Data = {
         updated: `now: ${COMPANY} · bfsi`,
         specToggle: "redlines",
         specHint: "S",
+        // The S shortcut can be switched off (WCAG 2.1.4). aria-pressed carries on/off.
+        specKeyLabel: "S key shortcut for redlines",
+        specKeyOff: "off",
+        specKeyTitle: { on: "S key shortcut is on. Click to turn it off.", off: "S key shortcut is off. Click to turn it on." },
         resume: "resume",
         resumeHref: "/resume",
         homeHref: "/",
         connect: "connect",
     },
+
+    // The pause control on anything that moves by itself (WCAG 2.2.2).
+    media: { pause: "pause", play: "play", pauseLabel: "Pause the clip", playLabel: "Play the clip" },
 
     // Plays once per visit before the hero. Any click or key skips it.
     // The last word holds while the page arrives behind it.
@@ -146,6 +153,8 @@ export const homeV2Data = {
         // Phones only: two scannable lines instead of the bio paragraph.
         currently: { label: "currently", text: `${COMPANY} · wholesale banking, bfsi` },
         previously: { label: "previously", text: "first designer at two companies · human firewall" },
+        // The role she wants next (Neha, 2026-11-16). Shown on home, the resume and work-with-me.
+        lookingFor: { label: "looking for", text: "product designer and product builder roles, with an eye for the whole user and product experience" },
         seeWork: "see the work",
         portrait: "/hero-portrait.jpg",
         portraitAlt: "Neha Chhillar",
@@ -158,7 +167,8 @@ export const homeV2Data = {
             before: "before that, first designer at two companies. i rebuilt",
             linkText: "human firewall",
             linkHref: "/case-study/human-firewall",
-            after: "as an AI-native platform, solo, for 100+ enterprise security teams.",
+            // "solo" read as no team; she was the only designer, with 1 PM and 8 engineers.
+            after: "as an AI-native platform, as the only designer. it serves 100+ enterprise clients.",
         },
     },
 
@@ -183,6 +193,9 @@ export const homeV2Data = {
         moreHeading: "more work",
         // The phone deck.
         deckHeading: "work",
+        // Its region name: the full index below is also "work", and two
+        // regions with one name read as a duplicate to a screen reader.
+        deckLabel: "featured work",
         deckFeatured: "featured",
         deckPrev: "previous project",
         deckNext: "next project",

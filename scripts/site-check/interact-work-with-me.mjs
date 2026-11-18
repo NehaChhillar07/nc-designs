@@ -1,7 +1,8 @@
 // Work with me: the sentence hero. Untouched, it cycles its answers; once
 // the visitor picks, it stays put. Each "stuck on" answer deals its proof
 // (with its source), the booking link carries the finished sentence, the
-// blanks open a themed listbox that works from the keyboard, and reduced motion still swaps the proof.
+// blanks open a themed listbox that works from the keyboard, reduced motion still swaps the proof,
+// and a pause button (or keyboard focus) stops the cycle.
 //   node scripts/site-check/interact-work-with-me.mjs
 
 import puppeteer from "puppeteer";
@@ -41,6 +42,30 @@ for (const [w, reduce] of [[1440, false], [390, false], [1440, true]]) {
     const later = await proof(page);
     if (reduce) r.ok(`${tag}: stays still on its own`, later === first);
     else r.ok(`${tag}: the next answer and its proof come round on their own`, later !== first && (await page.evaluate(() => document.querySelector('[aria-controls="wwm-stuck-list"]').textContent)).length > 0);
+    // WCAG 2.2.2: a pause button stops the cycle, and keyboard focus in the hero holds it.
+    const pauseBtn = "[data-cycle-pause] button";
+    if (reduce) r.ok(`${tag}: no pause button when nothing moves`, !(await page.$(pauseBtn)));
+    else {
+        await page.$eval(pauseBtn, (b) => b.click());
+        const held = await proof(page);
+        await wait(5200);
+        r.ok(`${tag}: the pause button stops the cycle`, (await proof(page)) === held);
+        r.ok(`${tag}: and then offers play`, (await page.$eval(pauseBtn, (b) => b.getAttribute("aria-label"))).startsWith("Play"));
+        await page.$eval(pauseBtn, (b) => b.click());
+        const resumed = await proof(page);
+        await wait(5200);
+        r.ok(`${tag}: play starts it again`, (await proof(page)) !== resumed);
+        if (w >= 768) {
+            // Fresh page: "play" (pressed above) would override focus by design.
+            await page.reload({ waitUntil: "networkidle0" });
+            await page.mouse.move(2, 2);
+            await page.focus('[aria-controls="wwm-who-list"]');
+            const focusHeld = await proof(page);
+            await wait(5200);
+            r.ok(`${tag}: keyboard focus in the hero holds the cycle`, (await proof(page)) === focusHeld);
+            await page.evaluate(() => document.activeElement.blur());
+        }
+    }
     await pick(page, "wwm-stuck", "getting people to finish");
     r.ok(`${tag}: the panel closes after a choice`, !(await page.$("#wwm-stuck-list")));
     r.ok(`${tag}: "getting people to finish" deals the flashcard proof`, (await proof(page)).includes("20% → 80%") && (await proof(page)).includes("flashcard builder"));

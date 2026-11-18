@@ -33,7 +33,7 @@ export function DecisionSet({
                 <Reveal key={o.title} delay={i * 0.08} className="relative bg-[rgb(26_20_20/0.04)] p-6">
                     {o.label && <p className="v2-mono text-[12px] text-[var(--v2-muted)]">{o.label}</p>}
                     <p className="v2-display mt-2 pr-16 text-[24px] leading-tight text-[var(--v2-muted)] line-through decoration-[var(--v2-oxblood)] decoration-2">{o.title}</p>
-                    {o.desc && <p className="mt-2 text-[15px] leading-snug text-[var(--v2-muted)]">{o.desc}</p>}
+                    {o.desc && <p className="mt-2 text-[15px] leading-snug text-[rgb(26_20_20/0.72)]">{o.desc}</p>}
                     <Stamp className="absolute -top-3 right-4 rotate-[-6deg]">{rejectedStamp}</Stamp>
                 </Reveal>
             ))}

@@ -149,7 +149,7 @@ export function Hero() {
                     {/* Phones: the whole pitch fits the first screen. */}
                     <div className="md:hidden">
                         <dl className="mt-6 grid grid-cols-[6.5rem_1fr] gap-y-2 text-[14px] leading-snug">
-                            {[hero.currently, hero.previously].map((r) => (
+                            {[hero.currently, hero.previously, hero.lookingFor].map((r) => (
                                 <div key={r.label} className="contents">
                                     <dt className="v2-mono text-[12px] leading-[1.6] text-[var(--v2-muted)]">{r.label}</dt>
                                     <dd className="text-[var(--v2-ink)]">{r.text}</dd>
@@ -184,6 +184,10 @@ export function IntroBand() {
                     </Link>{" "}
                     {hero.bio.after}
                 </span>
+                {/* What she wants next, set apart so a skimming reader can't miss it. */}
+                <span className="mt-3 block text-[var(--v2-ink)]">
+                    <span className="v2-mono text-[12px] text-[var(--v2-oxblood)]">{hero.lookingFor.label}</span> {hero.lookingFor.text}
+                </span>
             </Spec>
 
             {/* On phones the proof already sits in the first screen. */}
@@ -197,7 +201,7 @@ function ProofNumbers({ className }: { className?: string }) {
         <Spec as="dl" name="proof" className={cn("col-span-4 grid grid-cols-3 gap-x-4 border-t border-[var(--v2-rule)] pt-4", className)}>
             {proof.map((p) => (
                 <div key={p.label} className="flex flex-col-reverse justify-end gap-1">
-                    <dt className="v2-mono text-[11px] leading-tight text-[var(--v2-muted)]">{p.label}</dt>
+                    <dt className="v2-mono text-[12px] leading-tight text-[var(--v2-muted)]">{p.label}</dt>
                     <dd className="v2-display text-[40px] leading-none text-[var(--v2-oxblood)] md:text-[56px]">
                         <CountUp value={p.value} prefix={p.prefix} suffix={p.suffix} />
                     </dd>
