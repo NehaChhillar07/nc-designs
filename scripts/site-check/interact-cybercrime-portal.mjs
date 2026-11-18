@@ -1,10 +1,10 @@
 // eCrime Hub: the Report-click switch (click and keys), the site map deal,
 // the recordings (play on screen, paused under reduced motion), phones.
-//   node scripts/site-check/interact-ecrime-hub.mjs
+//   node scripts/site-check/interact-cybercrime-portal.mjs
 
 import { launch, open, reporter, wait } from "./lib.mjs";
 
-const slug = "ecrime-hub";
+const slug = "cybercrime-portal";
 const r = reporter();
 const results = (page) => page.evaluate(() => [...document.querySelectorAll("#report [aria-live] li")].map((l) => l.textContent.trim()));
 const browser = await launch();

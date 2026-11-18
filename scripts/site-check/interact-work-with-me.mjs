@@ -68,7 +68,7 @@ for (const [w, reduce] of [[1440, false], [390, false], [1440, true]]) {
     }
     await pick(page, "wwm-stuck", "getting people to finish");
     r.ok(`${tag}: the panel closes after a choice`, !(await page.$("#wwm-stuck-list")));
-    r.ok(`${tag}: "getting people to finish" deals the flashcard proof`, (await proof(page)).includes("20% → 80%") && (await proof(page)).includes("flashcard builder"));
+    r.ok(`${tag}: "getting people to finish" deals the microlearning proof`, (await proof(page)).includes("20% → 80%") && (await proof(page)).includes("microlearning builder"));
     r.ok(`${tag}: the booking note is the finished sentence`, (await book(page)).includes("notes=i'm building an AI product for teams at work, and i'm stuck on getting people to finish."));
     const picked = await proof(page);
     await wait(5200);
@@ -113,11 +113,14 @@ for (const [w, reduce] of [[1440, false], [390, false], [1440, true]]) {
             const ok = await page.evaluate(() => {
                 const f = document.querySelector("[data-proof] figure");
                 const img = f?.querySelector("img");
-                return !!img && img.complete && img.naturalWidth > 0 && f.innerText.includes("·") && f.innerText.includes("read how");
+                // A locked (NDA) proof shows a redacted page and never a screen.
+                const locked = !!f?.querySelector("[data-locked]");
+                const shows = locked ? !img : !!img && img.complete && img.naturalWidth > 0;
+                return shows && f.innerText.includes("·") && f.innerText.includes("read how");
             });
             if (!ok) bad.push(label);
         }
-        r.ok(`${tag}: all ${ids.length} answers deal a screen, a result and a source`, ids.length >= 10 && bad.length === 0, bad.join(", "));
+        r.ok(`${tag}: all ${ids.length} answers deal a screen (or, under NDA, a redacted page), a result and a source`, ids.length >= 10 && bad.length === 0, bad.join(", "));
     }
     r.ok(`${tag}: no horizontal overflow`, (await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0);
     r.ok(`${tag}: no console errors`, errors.length === 0, errors.join(" | "));
