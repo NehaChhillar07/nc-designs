@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { UNLOCK_COOKIE, UNLOCK_DAYS, safeNext, sameToken, unlockToken } from "@/lib/locked";
+import { UNLOCK_COOKIE, UNLOCK_DAYS, safeNext, sameToken, serverPasscode, unlockToken } from "@/lib/locked";
 import { failureLimiter, sameOrigin } from "@/lib/request-guards";
 
 // The gate's form posts here (a plain HTML form, so it works without JS).
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
 
     if (tries.blocked(req)) return back(req, next, "wait");
 
-    const passcode = process.env.CASE_STUDY_PASSCODE;
+    const passcode = serverPasscode();
     const wrong = () => {
         tries.fail(req);
         return back(req, next, "wrong");

@@ -51,9 +51,18 @@ export function sameToken(a: string, b: string): boolean {
     return diff === 0;
 }
 
+/**
+ * The passcode from the environment, trimmed: a space or line break pasted
+ * into Vercel's field would otherwise make the right code fail. Unset or
+ * blank is null, and everything stays locked.
+ */
+export function serverPasscode(): string | null {
+    return process.env.CASE_STUDY_PASSCODE?.trim() || null;
+}
+
 /** True when the request's cookie carries a valid unlock signature. */
 export async function isUnlocked(cookieValue: string | undefined): Promise<boolean> {
-    const passcode = process.env.CASE_STUDY_PASSCODE;
+    const passcode = serverPasscode();
     if (!passcode || !cookieValue) return false;
     return sameToken(cookieValue, await unlockToken(passcode));
 }
