@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { createContext, useContext, useState, useCallback, useMemo, ReactNode } from "react";
 
 type CursorVariant = "default" | "hover" | "tag";
@@ -14,21 +15,31 @@ interface CursorContextType {
 const CursorContext = createContext<CursorContextType | null>(null);
 
 export function CursorProvider({ children }: { children: ReactNode }) {
-    const [variant, setVariant] = useState<CursorVariant>("default");
-    const [tagText, setTagText] = useState<string | null>(null);
+    // The provider sits in the root layout, so it outlives every page. A tag
+    // set on one page (a desk print's "drag, or click to open") would follow
+    // the visitor to the next one when a click navigates away before the
+    // pointer ever "leaves". So a cursor state belongs to the page it was set
+    // on, and reads as default anywhere else.
+    const pathname = usePathname();
+    const [state, setState] = useState<{ variant: CursorVariant; tagText: string | null; path: string | null }>({
+        variant: "default",
+        tagText: null,
+        path: null,
+    });
+    const current = state.path === pathname;
+    const variant = current ? state.variant : "default";
+    const tagText = current ? state.tagText : null;
 
     // Stable identities: consumers keep these in effect deps (e.g. an
     // unmount-only cleanup that calls resetCursor). If they were recreated on
     // every render, each setCursor would re-run those cleanups and instantly
     // reset the cursor back to default.
     const setCursor = useCallback((newVariant: CursorVariant, newTagText: string | null = null) => {
-        setVariant(newVariant);
-        setTagText(newTagText);
+        setState({ variant: newVariant, tagText: newTagText, path: window.location.pathname });
     }, []);
 
     const resetCursor = useCallback(() => {
-        setVariant("default");
-        setTagText(null);
+        setState({ variant: "default", tagText: null, path: null });
     }, []);
 
     const value = useMemo(

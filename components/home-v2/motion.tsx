@@ -15,8 +15,10 @@ import {
     useReducedMotion,
     useScroll,
     useSpring,
+    useTransform,
     type MotionValue,
 } from "motion/react";
+import { usePathname } from "next/navigation";
 import {
     useEffect,
     useRef,
@@ -260,9 +262,34 @@ export function Tilt({ children, className, max = 7 }: { children: ReactNode; cl
 
 // ---------- ScrollProgress: a hairline that fills as you read ----------
 
+// How far down the page, 0 to 1. Worked out here rather than read from
+// motion's scrollYProgress, which reports 1 when there is nothing to scroll
+// (it divides by a zero-length range): on a page that fits the window, or in
+// a full-height capture, that drew a solid red line across the top bar.
+function readProgress(y: number) {
+    if (typeof document === "undefined") return 0;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    return max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+}
+
 export function ScrollProgress() {
-    const { scrollYProgress } = useScroll();
-    const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
+    const { scrollY } = useScroll();
+    const progress = useTransform(scrollY, readProgress);
+    const scaleX = useSpring(progress, { stiffness: 200, damping: 40, restDelta: 0.001 });
+    // The bar lives in the shared layout, so it outlives a page. On a new page
+    // it jumps to that page's position instead of sweeping back from the last
+    // one's (a red line retracting across the top bar after every click).
+    const pathname = usePathname();
+    useEffect(() => {
+        const id = requestAnimationFrame(() => scaleX.jump(readProgress(window.scrollY)));
+        return () => cancelAnimationFrame(id);
+    }, [pathname, scaleX]);
+    // A resize or zoom changes how far there is to scroll without a scroll.
+    useEffect(() => {
+        const onResize = () => scaleX.set(readProgress(window.scrollY));
+        window.addEventListener("resize", onResize);
+        return () => window.removeEventListener("resize", onResize);
+    }, [scaleX]);
     return (
         <motion.div
             aria-hidden
