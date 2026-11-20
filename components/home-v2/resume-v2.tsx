@@ -61,16 +61,19 @@ export function ResumeV2() {
                             {resume.heading}
                         </Spec>
                         <p className="mt-4 text-[15px] text-[var(--v2-muted)]">{resume.sub}</p>
+                        <p className="mt-3 max-w-[52ch] text-[15px] leading-snug text-[var(--v2-ink)]">
+                            <span className="v2-mono text-[12px] text-[var(--v2-oxblood)]">{resume.lookingFor.label}</span> {resume.lookingFor.text}
+                        </p>
                     </div>
 
                     <div className="v2-mono flex items-center gap-6 text-[12px]">
-                        <button type="button" onClick={download} disabled={downloading} className="v2-link disabled:opacity-60">
+                        <button type="button" onClick={download} disabled={downloading} className="v2-link inline-flex min-h-6 items-center disabled:opacity-60">
                             {downloading ? resume.downloading : resume.download}
                         </button>
                         <button
                             type="button"
                             onClick={copy}
-                            className={cn("flex items-center gap-1", copied ? "text-[var(--v2-oxblood)]" : "v2-link")}
+                            className={cn("flex min-h-6 items-center gap-1", copied ? "text-[var(--v2-oxblood)]" : "v2-link")}
                             aria-live="polite"
                         >
                             {copied && <Check aria-hidden className="h-3 w-3" strokeWidth={2.5} />}

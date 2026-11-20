@@ -158,9 +158,10 @@ export function HumanFirewallV2() {
                         </div>
                     </div>
                     <Gap />
-                    {/* The strip is very wide: on phones it pans inside its frame. */}
+                    {/* The strip is very wide: on phones it pans inside its frame,
+                        which takes focus so a keyboard can pan it too. */}
                     <div className={GRID}>
-                        <div className="col-span-4 -mx-4 overflow-x-auto px-4 [scrollbar-width:thin] md:col-span-12 md:mx-0 md:overflow-visible md:px-0 lg:col-span-9 lg:col-start-3">
+                        <div tabIndex={0} role="region" aria-label={cm.panLabel} className="col-span-4 -mx-4 overflow-x-auto px-4 [scrollbar-width:thin] md:col-span-12 md:mx-0 md:overflow-visible md:px-0 lg:col-span-9 lg:col-start-3">
                             <PrintFigure shot={cm.shot} tilt={-0.6} depth={0.3} className="w-[220%] md:w-full" sizes="(min-width: 768px) 75vw, 220vw" />
                         </div>
                     </div>
@@ -345,7 +346,7 @@ export function HumanFirewallV2() {
                                 <div key={s.label} className={cn("flex flex-col-reverse", i === 0 ? "" : "md:border-l md:border-[var(--v2-rule)] md:pl-6")}>
                                     <dt className="mt-2">
                                         <span className="block text-[15px] text-[var(--v2-ink)]">{s.label}</span>
-                                        <span className="v2-mono mt-1 block text-[11px] text-[var(--v2-muted)]">{s.note}</span>
+                                        <span className="v2-mono mt-1 block text-[12px] text-[var(--v2-muted)]">{s.note}</span>
                                     </dt>
                                     <dd className={cn("v2-display leading-[0.85] text-[var(--v2-oxblood)]", i === 0 ? "text-[clamp(6rem,15vw,13rem)]" : "text-[clamp(3rem,5vw,4.5rem)]")}>
                                         <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} />
@@ -355,7 +356,7 @@ export function HumanFirewallV2() {
                         </dl>
                     </div>
                     <p className={cn(GRID, "mt-4")}>
-                        <span className="v2-mono col-span-4 text-[11px] text-[var(--v2-muted)] md:col-span-10 lg:col-start-3">
+                        <span className="v2-mono col-span-4 text-[12px] text-[var(--v2-muted)] md:col-span-10 lg:col-start-3">
                             {cf.metric.primary} {cf.metric.footnote}
                         </span>
                     </p>

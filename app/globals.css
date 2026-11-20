@@ -383,6 +383,19 @@ html[data-cursor="none"] [class*="cursor-"] {
   cursor: none !important;
 }
 
+/* Text fields keep the native I-beam: placing a caret needs the real cursor.
+   The doubled attribute out-ranks every "cursor: none" rule above and below,
+   including their :hover and :focus variants. */
+html[data-cursor="none"][data-cursor][data-cursor] textarea,
+html[data-cursor="none"][data-cursor][data-cursor] select,
+html[data-cursor="none"][data-cursor][data-cursor] input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-cursor="none"][data-cursor][data-cursor] [contenteditable]:not([contenteditable="false"]) {
+  cursor: text !important;
+}
+html[data-cursor="none"][data-cursor][data-cursor] select {
+  cursor: default !important;
+}
+
 /* Override ALL interactive states */
 html[data-cursor="none"] a:hover,
 html[data-cursor="none"] a:focus,

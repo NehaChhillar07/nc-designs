@@ -59,7 +59,7 @@ export function PhoneSwitch({
                                     </motion.div>
                                 ))}
                             </div>
-                            <p aria-live={!hasCaption && i === 0 ? "polite" : undefined} className="v2-mono flex min-h-9 items-center px-0.5 py-2 text-[10px] leading-snug text-[var(--v2-ink)] md:px-1 md:text-[12px]">{shot.bar}</p>
+                            <p aria-live={!hasCaption && i === 0 ? "polite" : undefined} className="v2-mono flex min-h-9 items-center px-0.5 py-2 text-[12px] leading-snug text-[var(--v2-ink)] md:px-1">{shot.bar}</p>
                         </div>
                     );
                 })}

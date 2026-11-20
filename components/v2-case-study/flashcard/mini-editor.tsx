@@ -54,7 +54,7 @@ export function MiniEditor() {
             <div className="min-w-0 flex-1">
                 <p className="v2-mono mb-1 text-[11px] text-[var(--v2-muted)]">{p.id}</p>
                 {p.id === "title" && (
-                    <input value={title} onChange={(e) => setTitle(e.target.value)} aria-label="Card title" className="w-full bg-transparent text-[16px] font-medium leading-snug text-[var(--v2-ink)] outline-none" />
+                    <input value={title} onChange={(e) => setTitle(e.target.value)} aria-label="Card title" className="min-h-6 w-full bg-transparent text-[16px] font-medium leading-snug text-[var(--v2-ink)] outline-none" />
                 )}
                 {p.id === "body" && (
                     <textarea

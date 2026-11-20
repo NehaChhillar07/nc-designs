@@ -132,12 +132,12 @@ export function RiskRadar() {
             <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-[var(--v2-rule)] pt-3">
                 {radar.map((f) => (
                     <div key={f.label}>
-                        <dt className="v2-mono text-[11px] text-[var(--v2-oxblood)]">{f.label}</dt>
+                        <dt className="v2-mono text-[12px] text-[var(--v2-oxblood)]">{f.label}</dt>
                         <dd className="mt-1 text-[14px] leading-snug text-[var(--v2-ink)]">{f.desc}</dd>
                     </div>
                 ))}
             </dl>
-            <figcaption className="v2-mono mt-3 text-[11px] text-[var(--v2-muted)]">{radarCaption}</figcaption>
+            <figcaption className="v2-mono mt-3 text-[12px] text-[var(--v2-muted)]">{radarCaption}</figcaption>
         </figure>
     );
 }

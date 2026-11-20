@@ -64,7 +64,7 @@ export function EcHero() {
                 <dl className="col-span-4 grid grid-cols-1 gap-4 border-t border-[var(--v2-rule)] pt-4 sm:grid-cols-3 md:col-span-10 lg:col-span-8 lg:col-start-3">
                     {hero.facts.map((f) => (
                         <div key={f.label}>
-                            <dt className="v2-mono text-[11px] text-[var(--v2-muted)]">{f.label}</dt>
+                            <dt className="v2-mono text-[12px] text-[var(--v2-muted)]">{f.label}</dt>
                             <dd className="mt-1 text-[15px] leading-snug text-[var(--v2-ink)]">{f.value}</dd>
                         </div>
                     ))}

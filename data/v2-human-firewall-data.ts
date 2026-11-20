@@ -57,7 +57,8 @@ export const hfV2 = {
         subtitle: hf.hero.subtitle,
         facts: [
             { label: "timeline", value: hf.hero.timeline },
-            { label: "team", value: hf.hero.team },
+            // From the resume: she was the only designer, with 1 PM and 8 engineers.
+            { label: "team", value: "only designer · 1 PM · 8 engineers" },
             { label: "role", value: hf.hero.role },
         ],
         buildNoteLabel: hf.hero.buildNoteLabel,
@@ -79,6 +80,8 @@ export const hfV2 = {
 
     aiShift: {
         ...hf.aiShift,
+        // One tools story across the site: Claude Code for working prototypes.
+        closing: "I prototyped the flows in Claude Code to explore fast. AI sped up the exploring; direction and constraints stayed human.",
         heading: { a: "Retrofit", vs: " vs. ", b: "Rebuild" }, // from the component
         collaborationLabel: "Working with Engineering", // from the component
         shot: {
@@ -122,6 +125,8 @@ export const hfV2 = {
             h: 824,
             bar: "Action-Based Delivery Logic",
         } satisfies Shot,
+        // The strip pans sideways on phones; this names the scrolling frame.
+        panLabel: "Action-based delivery diagram, scrolls sideways",
     },
 
     aiLaunch: {
@@ -269,4 +274,6 @@ export const SLIPS = [
     "09 · The 48% sentence in paragraph 3 removed: the metric card above already states it.",
     "05 · Radar labels now use the pillar wording (e.g. “Simulation response patterns”).",
     "06 · The “Compromised / Reported” legend removed: it had no chart attached.",
+    "hero · team “Product, Eng, CS” → “only designer · 1 PM · 8 engineers” (from the resume).",
+    "02 · “I used Gen AI tools (Cursor, Claude, ChatGPT)…” → “I prototyped the flows in Claude Code…” (one tools story, 2026-11-16).",
 ];

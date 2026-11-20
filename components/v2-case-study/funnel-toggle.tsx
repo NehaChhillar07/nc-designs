@@ -151,7 +151,7 @@ export function FunnelToggle() {
                     </dd>
                 </div>
             </dl>
-            <p className="v2-mono mt-2 text-[11px] text-[var(--v2-muted)]">{funnel.counter.note}</p>
+            <p className="v2-mono mt-2 text-[12px] text-[var(--v2-muted)]">{funnel.counter.note}</p>
 
             {/* the point, once the reader has flipped it */}
             <div className="mt-6 min-h-[4.5rem] border-t border-[var(--v2-rule)] pt-4">
@@ -188,10 +188,10 @@ export function FunnelToggle() {
                     )}
                 </AnimatePresence>
             </div>
-            <figcaption className="v2-mono mt-3 text-[11px] text-[var(--v2-muted)]">{funnel.caption}</figcaption>
+            <figcaption className="v2-mono mt-3 text-[12px] text-[var(--v2-muted)]">{funnel.caption}</figcaption>
             {/* The conclusion stays in the page for readers who never flip the
                 switch (and without JS); once flipped, it's the big line above. */}
-            {mode === "before" && <p className="v2-mono mt-2 text-[11px] leading-relaxed text-[var(--v2-muted)]">{improvements.footnote}</p>}
+            {mode === "before" && <p className="v2-mono mt-2 text-[12px] leading-relaxed text-[var(--v2-muted)]">{improvements.footnote}</p>}
         </figure>
     );
 }

@@ -88,20 +88,20 @@ export function FooterV2() {
             <div className={`${GRID} v2-mono mt-14 items-baseline border-t border-[var(--v2-rule)] pt-4 text-[12px] md:mt-20`}>
                 <nav aria-label="Contact" className="col-span-4 flex flex-wrap gap-x-6 gap-y-2 md:col-span-8">
                     {cal && (
-                        <a href={cal} target="_blank" rel="noopener noreferrer" className="v2-link">
+                        <a href={cal} target="_blank" rel="noopener noreferrer" className="v2-link inline-flex min-h-6 items-center">
                             {footer.call}
                         </a>
                     )}
-                    <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="v2-link">
+                    <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="v2-link inline-flex min-h-6 items-center">
                         {footer.linkedin}
                     </a>
-                    <a href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer" className="v2-link">
+                    <a href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer" className="v2-link inline-flex min-h-6 items-center">
                         {footer.github}
                     </a>
-                    <Link href={footer.workWithMeHref} className="v2-link">
+                    <Link href={footer.workWithMeHref} className="v2-link inline-flex min-h-6 items-center">
                         {footer.workWithMe}
                     </Link>
-                    <Link href={footer.resumeHref} className="v2-link">
+                    <Link href={footer.resumeHref} className="v2-link inline-flex min-h-6 items-center">
                         {footer.resume}
                     </Link>
                 </nav>

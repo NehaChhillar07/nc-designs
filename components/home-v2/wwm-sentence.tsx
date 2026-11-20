@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 import { GRID } from "./grid";
 import { HandArrow } from "./hand-arrow";
 import { EASE } from "./motion";
+import { PauseButton } from "./pause-button";
 import { Spec } from "./spec-mode";
 
 const { workWithMe: w } = v2Pages;
@@ -133,7 +134,7 @@ function Blank({
                         style={{ top: pos.top, left: pos.left }}
                         className="absolute z-30 block w-max min-w-[13rem] max-w-[min(18rem,calc(100vw-2rem))] border border-[var(--v2-redline)] bg-[#f7f3ec] p-1.5 text-left not-italic leading-normal tracking-normal shadow-[0_18px_30px_-20px_rgba(60,10,12,0.55)]"
                     >
-                        <span id={`${id}-label`} className="v2-mono block border-b border-[var(--v2-rule)] px-2 pb-1.5 pt-1 text-[10px] text-[var(--v2-redline)]">
+                        <span id={`${id}-label`} className="v2-mono block border-b border-[var(--v2-rule)] px-2 pb-1.5 pt-1 text-[12px] text-[var(--v2-redline)]">
                             {label}
                         </span>
                         {/* Spans with listbox roles: the sentence is a <p>, which can't hold a <ul>. */}
@@ -204,7 +205,7 @@ function ProofPrint({ p }: { p: Stuck }) {
                 </span>
             )}
             <figcaption className="px-1 pb-3 pt-4">
-                <span className="v2-mono block text-[11px] leading-snug text-[var(--v2-muted)]">{p.source}</span>
+                <span className="v2-mono block text-[12px] leading-snug text-[var(--v2-muted)]">{p.source}</span>
                 <Link href={p.href} prefetch={false} className="v2-mono v2-link mt-2 inline-block text-[12px]">
                     {p.link} →
                 </Link>
@@ -212,7 +213,7 @@ function ProofPrint({ p }: { p: Stuck }) {
             {/* the result, stamped across the print */}
             <span className="absolute -left-3 top-[42%] -rotate-[5deg] md:top-[58%] border-2 border-[var(--v2-oxblood)] bg-[#f7f3ec] px-3 py-1.5 shadow-[0_10px_20px_-14px_rgba(60,10,12,0.6)] md:-left-8">
                 <span className="v2-display block text-[clamp(2rem,3.6vw,3rem)] leading-none text-[var(--v2-oxblood)]">{p.value}</span>
-                <span className="v2-mono mt-1 block text-[10px] uppercase tracking-[0.06em] text-[var(--v2-oxblood)]">{p.what}</span>
+                <span className="v2-mono mt-1 block text-[12px] uppercase tracking-[0.04em] text-[var(--v2-oxblood)]">{p.what}</span>
             </span>
         </figure>
     );
@@ -227,15 +228,20 @@ export function SentenceHero() {
 
     // Until the visitor answers, the sentence shows itself off: every few
     // seconds the next sticking point, and its proof, come round. It pauses
-    // while they hover or have a panel open, only runs on screen, stops for
-    // good at their first pick, and never runs under reduced motion.
+    // while they hover, have a panel open or have keyboard focus in the hero,
+    // only runs on screen, stops for good at their first pick, and never runs
+    // under reduced motion. A pause button stops it outright (WCAG 2.2.2);
+    // pressing play again overrides hover and focus, so play means play.
     const [touched, setTouched] = useState(false);
     const [hovering, setHovering] = useState(false);
+    const [focused, setFocused] = useState(false);
     const [panelOpen, setPanelOpen] = useState(false);
+    const [choice, setChoice] = useState<"paused" | "playing" | null>(null);
     const hero = useRef<HTMLElement>(null);
     const onScreen = useInView(hero, { margin: "-20% 0px -20% 0px" });
     const auto = !touched && !reduce;
-    const running = auto && onScreen && !hovering && !panelOpen;
+    const held = choice === "paused" || (choice === null && (hovering || focused));
+    const running = auto && onScreen && !panelOpen && !held;
     useEffect(() => {
         if (!running) return;
         const t = window.setTimeout(() => {
@@ -261,6 +267,11 @@ export function SentenceHero() {
             aria-labelledby="v2-wwm"
             onPointerEnter={(e) => e.pointerType === "mouse" && setHovering(true)}
             onPointerLeave={() => setHovering(false)}
+            // Focus on the pause button itself doesn't count: it has its own say.
+            onFocus={(e) => setFocused(!(e.target as HTMLElement).closest("[data-cycle-pause]"))}
+            onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) setFocused(false);
+            }}
             className={cn(GRID, "items-start gap-y-12 md:gap-y-10")}
         >
             {/* A: the sentence. On phones the proof follows it directly, so an
@@ -306,16 +317,26 @@ export function SentenceHero() {
                         <ProofPrint p={stuck} />
                     </motion.div>
                 </AnimatePresence>
-                {/* How long until the next one: a hairline that fills, paused with the cycle. */}
+                {/* How long until the next one: a hairline that fills, paused with
+                    the cycle, and the button that stops it. */}
                 {auto && (
-                    <span aria-hidden className="mx-auto mt-5 block h-px max-w-[440px] bg-[var(--v2-rule)]">
-                        <motion.span
-                            key={stuck.id}
-                            className="block h-full origin-left bg-[var(--v2-oxblood)]"
-                            initial={{ scaleX: 0 }}
-                            animate={{ scaleX: running ? 1 : 0 }}
-                            transition={running ? { duration: ADVANCE_MS / 1000, ease: "linear" } : { duration: 0.2 }}
-                        />
+                    <span className="mx-auto mt-5 flex max-w-[440px] items-center gap-3">
+                        <span aria-hidden className="block h-px flex-1 bg-[var(--v2-rule)]">
+                            <motion.span
+                                key={stuck.id}
+                                className="block h-full origin-left bg-[var(--v2-oxblood)]"
+                                initial={{ scaleX: 0 }}
+                                animate={{ scaleX: running ? 1 : 0 }}
+                                transition={running ? { duration: ADVANCE_MS / 1000, ease: "linear" } : { duration: 0.2 }}
+                            />
+                        </span>
+                        <span data-cycle-pause className="contents">
+                            <PauseButton
+                                paused={choice === "paused"}
+                                onToggle={() => setChoice(choice === "paused" ? "playing" : "paused")}
+                                label={S.cycle}
+                            />
+                        </span>
                     </span>
                 )}
             </div>
@@ -338,7 +359,7 @@ export function SentenceHero() {
                         {w.cta.email}
                     </a>
                 </div>
-                <p className="v2-mono mt-4 text-[11px] text-[var(--v2-muted)]">
+                <p className="v2-mono mt-4 text-[12px] text-[var(--v2-muted)]">
                     {S.note} · {w.availability}
                 </p>
             </div>

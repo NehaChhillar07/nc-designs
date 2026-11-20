@@ -14,6 +14,7 @@ import {
     useLayoutEffect,
     useRef,
     useState,
+    useSyncExternalStore,
     type ElementType,
     type ReactNode,
 } from "react";
@@ -22,9 +23,38 @@ import { cn } from "@/lib/utils";
 
 import { GRID } from "./grid";
 
-type SpecContextValue = { on: boolean; toggle: () => void };
+type SpecContextValue = { on: boolean; toggle: () => void; keyOn: boolean; toggleKey: () => void };
 
-const SpecContext = createContext<SpecContextValue>({ on: false, toggle: () => {} });
+const SpecContext = createContext<SpecContextValue>({ on: false, toggle: () => {}, keyOn: true, toggleKey: () => {} });
+
+// The S shortcut can be switched off (WCAG 2.1.4: a single-key shortcut must
+// be able to be turned off), and the choice is remembered on this device.
+const KEY_STORE = "v2-spec-key";
+const keyListeners = new Set<() => void>();
+// Where storage is blocked (some private windows), the choice lasts the visit.
+let keyInMemory: boolean | null = null;
+function readKey() {
+    try {
+        const v = localStorage.getItem(KEY_STORE);
+        if (v) return v !== "off";
+    } catch {}
+    return keyInMemory ?? true;
+}
+function writeKey(on: boolean) {
+    keyInMemory = on;
+    try {
+        localStorage.setItem(KEY_STORE, on ? "on" : "off");
+    } catch {}
+    keyListeners.forEach((l) => l());
+}
+function subscribeKey(l: () => void) {
+    keyListeners.add(l);
+    window.addEventListener("storage", l);
+    return () => {
+        keyListeners.delete(l);
+        window.removeEventListener("storage", l);
+    };
+}
 
 export function useSpecMode() {
     return useContext(SpecContext);
@@ -43,8 +73,11 @@ function isTypingTarget(target: EventTarget | null) {
 export function SpecProvider({ children }: { children: ReactNode }) {
     const [on, setOn] = useState(false);
     const toggle = useCallback(() => setOn((v) => !v), []);
+    const keyOn = useSyncExternalStore(subscribeKey, readKey, () => true);
+    const toggleKey = useCallback(() => writeKey(!readKey()), []);
 
     useEffect(() => {
+        if (!keyOn) return;
         const onKey = (e: KeyboardEvent) => {
             if (e.key !== "s" && e.key !== "S") return;
             if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
@@ -53,10 +86,10 @@ export function SpecProvider({ children }: { children: ReactNode }) {
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
-    }, []);
+    }, [keyOn]);
 
     return (
-        <SpecContext.Provider value={{ on, toggle }}>
+        <SpecContext.Provider value={{ on, toggle, keyOn, toggleKey }}>
             {children}
             {on && <SpecGrid />}
             {on && <div className="v2-spec-scan" aria-hidden />}

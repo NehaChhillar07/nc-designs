@@ -3,6 +3,7 @@
 // Repo rule: no hardcoded copy inside components — everything reads from here.
 // Design rules: design-system/neha-portfolio/pages/home-v2.md
 
+import { homeV2Data } from "@/data/home-v2-data";
 import { firstDesignerEssay } from "@/data/writing-first-designer-data";
 import { whereIsTheDeliverabilityEssay } from "@/data/writing-where-is-the-deliverability-data";
 
@@ -48,10 +49,11 @@ export const v2Pages = {
     resume: {
         meta: {
             title: "Resume · Neha Chhillar",
-            description: "Senior product designer for AI products. Resume.",
+            description: "Product designer and builder for AI products. Resume.",
         },
         heading: "resume",
         sub: "the long version, stop by stop, with the work i made at each. the one-page pdf is a download away.",
+        lookingFor: homeV2Data.hero.lookingFor,
         download: "download pdf",
         downloading: "preparing…",
         copy: "copy link",
@@ -70,10 +72,11 @@ export const v2Pages = {
             {
                 id: "du",
                 mark: "2020",
-                when: "jun 2020 – feb 2023",
+                // Degree Jun 2020 – Jun 2023; Google UX certificate Feb 2023 (Neha, 2026-11-16).
+                when: "jun 2020 – jun 2023",
                 role: "english honours",
-                place: "university of delhi · then google ux, coursera",
-                line: "three years of reading closely, then a ux certificate. i shipped my first enterprise product eight months after it.",
+                place: "university of delhi · and google ux, coursera",
+                line: "three years of reading closely, and a ux certificate in my final year. i shipped my first enterprise product eight months after it.",
                 stats: [],
                 work: [],
             },
@@ -257,6 +260,8 @@ export const v2Pages = {
                 },
             ],
             hint: "pick yours. the proof changes with it",
+            // The proof cycles until the visitor picks; this stops it (WCAG 2.2.2).
+            cycle: { pause: "Pause the changing proof", play: "Play the changing proof" },
             note: "your sentence comes with the booking",
         },
         body: "i find the problem worth solving, test the answer with real users as working software, and hand your engineers a front end they can ship on.",
@@ -264,7 +269,7 @@ export const v2Pages = {
             heading: "who this is for",
             body: "founders and small teams building AI products, who need product judgment, not just screens.",
         },
-        availability: "open to freelance projects and full-time roles.",
+        availability: "open to freelance projects, and to full-time product designer and product builder roles.",
         cta: {
             book: "schedule a call",
             note: "thirty minutes. no deck needed.",

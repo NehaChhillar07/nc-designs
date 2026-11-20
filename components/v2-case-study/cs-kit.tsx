@@ -4,11 +4,12 @@
 // homepage (components/home-v2/), arranged for long-form reading.
 // Rules: design-system/neha-portfolio/pages/case-study-v2.md
 
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useInView, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { GRID } from "@/components/home-v2/grid";
+import { PauseButton } from "@/components/home-v2/pause-button";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { DUR, EASE } from "@/components/home-v2/motion";
 import { Spec } from "@/components/home-v2/spec-mode";
@@ -176,7 +177,7 @@ export function PrintFigure({
                         className="block h-auto w-full"
                     />
                 )}
-                <figcaption className="v2-mono flex min-h-9 items-center justify-between gap-3 px-1 py-2 text-[11px] text-[var(--v2-ink)] md:text-[12px]">
+                <figcaption className="v2-mono flex min-h-9 items-center justify-between gap-3 px-1 py-2 text-[12px] text-[var(--v2-ink)]">
                     <span className="truncate">{shot.bar.toLowerCase()}</span>
                 </figcaption>
             </div>
@@ -186,31 +187,39 @@ export function PrintFigure({
 }
 
 // A recording on a print: the poster is in the server markup, and the clip
-// plays muted and looped only while on screen. Reduced motion: the poster.
+// plays muted and looped only while on screen. A pause tag sits on its corner
+// (WCAG 2.2.2). Reduced motion: the poster, until someone presses play.
 export function PrintVideo({ shot, className = "block h-auto w-full" }: { shot: Shot; className?: string }) {
     const ref = useRef<HTMLVideoElement>(null);
-    const reduce = useReducedMotion();
+    // Hydration-safe: it decides the button's label, which the server renders.
+    const reduce = useReducedMotionSafe();
     const inView = useInView(ref, { margin: "0px 0px -10% 0px" });
+    // null until someone chooses; until then reduced motion decides.
+    const [choice, setChoice] = useState<boolean | null>(null);
+    const paused = choice ?? !!reduce;
     useEffect(() => {
         const v = ref.current;
         if (!v) return;
-        if (inView && !reduce) v.play().catch(() => {});
+        if (inView && !paused) v.play().catch(() => {});
         else v.pause();
-    }, [inView, reduce]);
+    }, [inView, paused]);
     return (
-        <video
-            ref={ref}
-            src={shot.video}
-            poster={shot.src}
-            width={shot.w}
-            height={shot.h}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label={shot.alt}
-            className={className}
-        />
+        <span className="relative block">
+            <video
+                ref={ref}
+                src={shot.video}
+                poster={shot.src}
+                width={shot.w}
+                height={shot.h}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={shot.alt}
+                className={className}
+            />
+            <PauseButton paused={paused} onToggle={() => setChoice(!paused)} className="absolute bottom-2 right-2" />
+        </span>
     );
 }
 
@@ -218,7 +227,7 @@ export function Stamp({ children, className }: { children: ReactNode; className?
     return (
         <span
             className={cn(
-                "v2-mono inline-block rotate-[4deg] border border-[var(--v2-oxblood)] bg-[#f7f3ec] px-2 py-0.5 text-[11px] uppercase tracking-[0.06em] text-[var(--v2-oxblood)]",
+                "v2-mono inline-block rotate-[4deg] border border-[var(--v2-oxblood)] bg-[#f7f3ec] px-2 py-0.5 text-[12px] uppercase tracking-[0.05em] text-[var(--v2-oxblood)]",
                 className,
             )}
         >
@@ -233,12 +242,14 @@ export function Stamp({ children, className }: { children: ReactNode; className?
 // on desktop; inline with a red rule on phones.
 export function MarginNote({ label, children, className }: { label?: string; children: ReactNode; className?: string }) {
     return (
-        <aside className={cn("border-l-2 border-[var(--v2-oxblood)] pl-4 lg:border-l-0 lg:pl-0", className)}>
-            {label && <p className="v2-mono mb-2 text-[11px] text-[var(--v2-muted)]">{label}</p>}
+        // role="note", not <aside>: an aside inside an article is a landmark,
+        // and a page of margin notes made a screen reader's landmark list noisy.
+        <div role="note" className={cn("border-l-2 border-[var(--v2-oxblood)] pl-4 lg:border-l-0 lg:pl-0", className)}>
+            {label && <p className="v2-mono mb-2 text-[12px] text-[var(--v2-muted)]">{label}</p>}
             <div className="text-[19px] leading-[1.25] text-[var(--v2-oxblood)] md:text-[21px]" style={CAVEAT}>
                 {children}
             </div>
-        </aside>
+        </div>
     );
 }
 
@@ -264,7 +275,7 @@ export function TapedNote({
         >
             <span aria-hidden className="absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-2 bg-[var(--v2-oxblood)] opacity-90" />
             <blockquote className="v2-display text-[22px] leading-[1.25] text-[var(--v2-ink)] md:text-[26px]">{children}</blockquote>
-            {attribution && <figcaption className="v2-mono mt-4 text-[11px] leading-snug text-[rgb(26_20_20/0.62)]">{attribution}</figcaption>}
+            {attribution && <figcaption className="v2-mono mt-4 text-[12px] leading-snug text-[rgb(26_20_20/0.72)]">{attribution}</figcaption>}
         </motion.figure>
     );
 }

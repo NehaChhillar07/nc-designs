@@ -13,10 +13,10 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 import { homeV2Data } from "@/data/home-v2-data";
-import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { cn } from "@/lib/utils";
 
 import { EASE } from "./motion";
+import { PauseButton } from "./pause-button";
 
 const { polaroid } = homeV2Data.desk;
 export const VARIANTS = polaroid.variants;
@@ -26,16 +26,14 @@ export type Variant = (typeof VARIANTS)[number];
 const NEGATIVE = { opacity: 0.9, filter: "invert(1) grayscale(1) contrast(1.35) blur(1.5px)" };
 const PRINT = { opacity: 1, filter: "invert(0) grayscale(0) contrast(1) blur(0px)" };
 
-function Clip({ v }: { v: Variant & { video?: string } }) {
+function Clip({ v, paused }: { v: Variant & { video?: string }; paused: boolean }) {
     const ref = useRef<HTMLVideoElement>(null);
-    // Hydration-safe: it decides whether the clip plays at all.
-    const still = useReducedMotionSafe();
     useEffect(() => {
         const el = ref.current;
         if (!el) return;
-        if (still) el.pause();
+        if (paused) el.pause();
         else el.play().catch(() => {});
-    }, [still]);
+    }, [paused]);
     return (
         <video
             ref={ref}
@@ -53,7 +51,7 @@ function Clip({ v }: { v: Variant & { video?: string } }) {
 }
 
 /** The photo inside the polaroid, developing on every change of variant. */
-export function PolaroidPhoto({ index, developed }: { index: number; developed: boolean }) {
+export function PolaroidPhoto({ index, developed, paused }: { index: number; developed: boolean; paused: boolean }) {
     const reduce = useReducedMotion();
     const v = VARIANTS[index] as Variant & { video?: string };
 
@@ -71,7 +69,7 @@ export function PolaroidPhoto({ index, developed }: { index: number; developed: 
                     transition={{ duration: reduce ? 0.3 : 1.1, ease: EASE }}
                 >
                     {v.video ? (
-                        <Clip v={v} />
+                        <Clip v={v} paused={paused} />
                     ) : (
                         <Image
                             src={v.src}
@@ -90,7 +88,18 @@ export function PolaroidPhoto({ index, developed }: { index: number; developed: 
 }
 
 /** The properties panel, beside the inspect frame. A real radio group. */
-export function PolaroidPanel({ index, onChange }: { index: number; onChange: (i: number) => void }) {
+export function PolaroidPanel({
+    index,
+    onChange,
+    paused,
+    onPause,
+}: {
+    index: number;
+    onChange: (i: number) => void;
+    paused: boolean;
+    onPause: () => void;
+}) {
+    const moving = !!(VARIANTS[index] as Variant & { video?: string }).video;
     const step = (d: number) => onChange((index + d + VARIANTS.length) % VARIANTS.length);
     return (
         <motion.span
@@ -141,6 +150,8 @@ export function PolaroidPanel({ index, onChange }: { index: number; onChange: (i
                     );
                 })}
             </span>
+            {/* The moving variant loops: it gets a pause (WCAG 2.2.2). */}
+            {moving && <PauseButton paused={paused} onToggle={onPause} className="mt-2 w-full justify-center" />}
             </span>
         </motion.span>
     );

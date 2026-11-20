@@ -140,7 +140,7 @@ export function MobileDeck() {
     };
 
     return (
-        <section id="v2-deck" aria-labelledby="v2-deck-title" className="scroll-mt-6 md:hidden">
+        <section id="v2-deck" aria-label={work.deckLabel} className="scroll-mt-6 md:hidden">
             <div className="flex items-end justify-between px-4">
                 <h2 id="v2-deck-title" className="v2-display text-[44px] italic leading-none text-[var(--v2-oxblood)]">
                     {work.deckHeading}
