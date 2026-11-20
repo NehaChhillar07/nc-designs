@@ -58,6 +58,22 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // The locked studies' files (lib/locked.ts): proxy.ts serves them only
+      // after unlocking, so no shared cache may keep a copy. Listed after the
+      // rule above so this Cache-Control wins for these paths.
+      {
+        source: "/work/locked/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "private, max-age=86400",
+          },
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
       {
         source: "/:path*",
         headers: [

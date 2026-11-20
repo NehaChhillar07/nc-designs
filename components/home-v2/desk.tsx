@@ -155,17 +155,35 @@ const PRINT_ASPECT = "aspect-[100/86]";
 export function Print({ row }: { row: WorkRow }) {
     return (
         <span className={cn("flex w-full flex-col bg-[#f7f3ec] p-[4%] pb-0 [container-type:inline-size]", PRINT_ASPECT)}>
-            <span className="relative block flex-1 overflow-hidden bg-[var(--v2-ink)]">
-                <Image
-                    src={row.thumb}
-                    alt=""
-                    fill
-                    sizes={PIECE_SIZES}
-                    draggable={false}
-                    // The thumbnails carry wide dark margins; crop into the UI.
-                    className="pointer-events-none scale-[1.3] object-cover"
-                />
-            </span>
+            {row.locked ? (
+                // Locked work (lib/locked.ts) lies face down: a redacted page, the
+                // stamp and the result. Never its screens.
+                <span className="relative flex flex-1 flex-col justify-between overflow-hidden border border-[var(--v2-rule)] bg-[#efe8dc] p-[7%]">
+                    <span aria-hidden className="block space-y-[2.6cqw]">
+                        {[88, 70, 80, 52].map((w) => (
+                            <span key={w} className="block h-[3.2cqw] bg-[var(--v2-ink)]/80" style={{ width: `${w}%` }} />
+                        ))}
+                    </span>
+                    <span className="block">
+                        <span className="v2-mono inline-block -rotate-[4deg] border border-[var(--v2-oxblood)] px-[2cqw] py-[0.5cqw] text-[4.4cqw] uppercase leading-tight tracking-[0.05em] text-[var(--v2-oxblood)]">
+                            {desk.lockedStamp}
+                        </span>
+                        <span className="v2-display mt-[2.4cqw] block text-[8.6cqw] leading-none text-[var(--v2-oxblood)]">{row.locked.result}</span>
+                    </span>
+                </span>
+            ) : (
+                <span className="relative block flex-1 overflow-hidden bg-[var(--v2-ink)]">
+                    <Image
+                        src={row.thumb}
+                        alt=""
+                        fill
+                        sizes={PIECE_SIZES}
+                        draggable={false}
+                        // The thumbnails carry wide dark margins; crop into the UI.
+                        className="pointer-events-none scale-[1.3] object-cover"
+                    />
+                </span>
+            )}
             <span className="v2-mono flex h-[13cqw] items-center justify-between gap-[2cqw] text-[5cqw] leading-none">
                 <span className="truncate text-[var(--v2-ink)]">{row.name.toLowerCase()}</span>
                 <span className="shrink-0 text-[var(--v2-muted)]">{row.year}</span>
@@ -270,8 +288,9 @@ export function Desk({ className }: { className?: string }) {
             key: row.id,
             placement: row.desk,
             label: row.name,
-            meta: `${work.statusLabels[row.status]} · ${row.year}`,
+            meta: row.locked ? `${desk.lockedMeta} · ${row.year}` : `${work.statusLabels[row.status]} · ${row.year}`,
             href: row.href,
+            openLabel: row.locked ? desk.lockedOpen : undefined,
             flies: { row, index },
             resizable: true,
             fan: row.fan,

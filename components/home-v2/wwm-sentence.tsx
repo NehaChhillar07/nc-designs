@@ -199,6 +199,16 @@ function ProofPrint({ p }: { p: Stuck }) {
                 <span className="relative block overflow-hidden bg-[#f7f3ec]" style={{ aspectRatio: img.ratio }}>
                     <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 440px, 100vw" loading="eager" fetchPriority="high" className="object-cover" style={{ objectPosition: img.position }} />
                 </span>
+            ) : "locked" in p && p.locked ? (
+                // Behind the passcode (lib/locked.ts): a redacted page, never the screen.
+                <span data-locked className="relative flex aspect-[4/3] flex-col justify-start gap-3 border border-[var(--v2-rule)] bg-[#efe8dc] p-[8%]">
+                    {[86, 64, 78, 50, 70].map((w) => (
+                        <span key={w} aria-hidden className="block h-3.5 bg-[var(--v2-ink)]/80" style={{ width: `${w}%` }} />
+                    ))}
+                    <span className="v2-mono absolute bottom-[8%] right-[8%] rotate-[4deg] border border-[var(--v2-oxblood)] px-2 py-0.5 text-[12px] uppercase tracking-[0.05em] text-[var(--v2-oxblood)]">
+                        {w.lockedStamp}
+                    </span>
+                </span>
             ) : (
                 <span className="grid aspect-[4/3] place-items-center border border-dashed border-[var(--v2-rule)]">
                     <span className="v2-display px-8 text-center text-[clamp(1.6rem,2.6vw,2.2rem)] leading-tight text-[var(--v2-ink)]">{p.what}</span>
@@ -206,9 +216,11 @@ function ProofPrint({ p }: { p: Stuck }) {
             )}
             <figcaption className="px-1 pb-3 pt-4">
                 <span className="v2-mono block text-[12px] leading-snug text-[var(--v2-muted)]">{p.source}</span>
-                <Link href={p.href} prefetch={false} className="v2-mono v2-link mt-2 inline-block text-[12px]">
-                    {p.link} →
-                </Link>
+                {"href" in p && p.href && (
+                    <Link href={p.href} prefetch={false} className="v2-mono v2-link mt-2 inline-block text-[12px]">
+                        {p.link} →
+                    </Link>
+                )}
             </figcaption>
             {/* the result, stamped across the print */}
             <span className="absolute -left-3 top-[42%] -rotate-[5deg] md:top-[58%] border-2 border-[var(--v2-oxblood)] bg-[#f7f3ec] px-3 py-1.5 shadow-[0_10px_20px_-14px_rgba(60,10,12,0.6)] md:-left-8">

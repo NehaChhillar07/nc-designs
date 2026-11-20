@@ -1,11 +1,11 @@
 // Flashcard Builder: the learner deck (drag, keys, flip, quiz, end), spec
 // mode, the 0.5× switch, the deal, the entry fan, the editor on phones,
 // reduced motion and no WebGL.
-//   node scripts/site-check/interact-flashcard-training.mjs
+//   node scripts/site-check/interact-microlearning.mjs
 
-import { launch, open, reporter, urlFor, wait } from "./lib.mjs";
+import { launch, open, reporter, unlock, urlFor, wait } from "./lib.mjs";
 
-const slug = "flashcard-training";
+const slug = "microlearning";
 const r = reporter();
 const DECK = '[aria-roledescription="flashcard deck"]';
 const label = (page) => page.evaluate((s) => document.querySelector(s).getAttribute("aria-label"), DECK);
@@ -101,6 +101,8 @@ await browser.close();
 {
     const b2 = await launch(["--disable-webgl", "--disable-webgl2", "--disable-3d-apis"]);
     const page = await b2.newPage();
+    const cookie = await unlock();
+    if (cookie) await page.setCookie(cookie);
     await page.goto(urlFor(slug), { waitUntil: "networkidle0" });
     await wait(1500);
     const c = await page.evaluate(() => document.querySelectorAll("canvas").length);

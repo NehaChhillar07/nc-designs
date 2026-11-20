@@ -31,7 +31,7 @@ const CARDS = [
         slug: "resume",
         eyebrow: "resume",
         title: ["resume"],
-        line: "Neha Chhillar, senior product designer for AI products. The long version, stop by stop.",
+        line: "Neha Chhillar, product designer and builder for AI products. The long version, stop by stop.",
         print: { src: "public/hero-portrait.jpg", kind: "portrait", caption: "neha chhillar" },
     },
     {
@@ -40,27 +40,13 @@ const CARDS = [
         title: ["work", "with me"],
         line: "Product design for founders building AI products. The problem worth solving, proven with real users.",
     },
+    // The three Infosec studies are behind a passcode (lib/locked.ts), so they
+    // share one card that names nothing and shows no screen.
     {
-        slug: "human-firewall",
-        eyebrow: "case study · cybersecurity saas",
-        title: ["Human", "Firewall"],
-        line: "A 10-year-old security platform, rebuilt AI-native. Admins launch without calling support.",
-        print: { src: "public/work/1st-case study/hero-image.png", kind: "wide", caption: "human risk index" },
-    },
-    {
-        slug: "flashcard-training",
-        eyebrow: "case study · micro-training",
-        title: ["Flashcard", "Builder"],
-        line: "Training completion from ~20% to ~80%, live on 10 enterprise clients.",
-        // The real learner cover card, cut out of the screenshot (client logo blurred).
-        print: { src: "public/work/flashcard/hf-cards.png", kind: "card", crop: { x: 30.75, y: 15.1, w: 39, h: 67.4, ratio: (2458 * 39) / (1720 * 67.4) }, caption: "a live pack's cover" },
-    },
-    {
-        slug: "ecrime-hub",
-        eyebrow: "case study · client: dubai police",
-        title: ["eCrime", "Hub"],
-        line: "1.42 million visitors in its first year. Every report click alerts a security team.",
-        print: { src: "public/work/ecrime-hub/hero-poster.jpg", kind: "wide", caption: "ecrime hub" },
+        slug: "locked",
+        eyebrow: "case study · under NDA",
+        title: ["under", "NDA"],
+        line: "Real work, real numbers, private screens. Ask Neha for the passcode.",
     },
     {
         slug: "unsaid",

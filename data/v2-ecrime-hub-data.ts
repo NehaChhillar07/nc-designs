@@ -1,8 +1,8 @@
-// eCrime Hub case study 2.0 (/case-study/ecrime-hub).
+// eCrime Hub case study 2.0 (/case-study/cybercrime-portal).
 //
 // The story is not rewritten here: its claims, decisions and order are the
 // live study's (data/ecrime-hub-data.ts, imported, never retyped, plus the
-// strings that live inside components/case-study/ecrime-hub-case-study.tsx,
+// strings that live inside components/case-study/cybercrime-portal-case-study.tsx,
 // marked "from the component"). The body copy is edited down so each claim
 // is made once (TRIM); every wording change is listed in SLIPS.
 // Decisions (2026-11-03/05): cybersecurity SaaS work, delivered through Human
@@ -15,9 +15,9 @@ import type { Figure } from "@/components/v2-case-study/outcome";
 import type { Shot } from "@/data/v2-human-firewall-data";
 import { SITE_URL } from "@/lib/site";
 
-const LIVE = "/work/2nd-case study";
+const LIVE = "/work/locked/2nd-case study";
 // v2 crops, stills and the blurred recording (made from the live assets).
-const V2 = "/work/ecrime-hub";
+const V2 = "/work/locked/ecrime-hub";
 
 // The edited copy, in one place, for review against the live page.
 const TRIM = {
@@ -59,7 +59,7 @@ export const ecV2 = {
         title: "eCrime Hub · a case study by Neha Chhillar",
         description: TRIM.line,
         // Same story as the live page, so search engines are pointed there.
-        canonical: `${SITE_URL}/case-study/ecrime-hub`,
+        canonical: `${SITE_URL}/case-study/cybercrime-portal`,
     },
 
     chapters: [

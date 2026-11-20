@@ -1,6 +1,6 @@
 // Shared helpers for the v2 case-study checks (puppeteer, a dev server on
 // V2_URL, default http://localhost:3000). Run from the repo root:
-//   node scripts/site-check/layout.mjs ecrime-hub
+//   node scripts/site-check/layout.mjs cybercrime-portal
 // Every check prints PASS / FAIL lines and exits non-zero on a FAIL.
 
 import puppeteer from "puppeteer";
@@ -17,9 +17,30 @@ export async function launch(args = []) {
     return puppeteer.launch({ headless: true, args });
 }
 
+// The Infosec studies are behind a passcode (lib/locked.ts). With CS_PASSCODE
+// set to the same passcode the server has, the checks unlock first, the way a
+// visitor would: post the gate's form and keep the cookie it sets.
+let unlockCookie = null;
+export async function unlock() {
+    if (unlockCookie || !process.env.CS_PASSCODE) return unlockCookie;
+    const res = await fetch(`${BASE}/api/unlock`, {
+        method: "POST",
+        redirect: "manual",
+        headers: { origin: BASE, "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ passcode: process.env.CS_PASSCODE, next: "/case-study/security-platform" }),
+    });
+    const set = res.headers.get("set-cookie") ?? "";
+    const m = set.match(/nc_cs=([^;]+)/);
+    if (!m) throw new Error(`unlock failed (${res.status}): is CS_PASSCODE the server's passcode?`);
+    unlockCookie = { name: "nc_cs", value: m[1], url: BASE };
+    return unlockCookie;
+}
+
 // Opens a study at a width, collecting console errors.
 export async function open(browser, slug, w = 1440, opts = {}) {
     const page = await browser.newPage();
+    const cookie = await unlock();
+    if (cookie) await page.setCookie(cookie);
     const errors = [];
     page.on("console", (m) => m.type() === "error" && !VERCEL_ONLY(m) && errors.push(m.text().slice(0, 200)));
     page.on("pageerror", (e) => errors.push("pageerror: " + e.message.slice(0, 200)));

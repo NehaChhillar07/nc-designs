@@ -13,7 +13,7 @@ import { Spec } from "@/components/home-v2/spec-mode";
 import { fcV2 } from "@/data/v2-flashcard-data";
 
 import { Stamp } from "../cs-kit";
-import { CoverFace } from "./deck";
+import { CoverFace } from "./cover-face";
 import { GrainTable } from "./grain-table";
 
 const { hero, cover } = fcV2;

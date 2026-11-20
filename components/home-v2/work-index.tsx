@@ -173,14 +173,15 @@ export function WorkIndex() {
                 style={{ x: sx, y: sy, rotate }}
                 initial={false}
                 // Opens like a window from its center rather than just fading.
+                // Locked work (lib/locked.ts) has no screen to preview.
                 animate={
-                    active
+                    active && !active.locked
                         ? { opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0%)" }
                         : { opacity: 0, scale: 0.92, clipPath: "inset(14% 14% 14% 14%)" }
                 }
                 transition={{ duration: DUR.fast * 1.6, ease: EASE }}
             >
-                {work.rows.map((row) => (
+                {work.rows.filter((row) => !row.locked).map((row) => (
                     <Image
                         key={row.id}
                         src={row.thumb}

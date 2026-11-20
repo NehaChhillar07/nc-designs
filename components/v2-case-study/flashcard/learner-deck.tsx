@@ -10,10 +10,12 @@
 import { fcV2 } from "@/data/v2-flashcard-data";
 
 import { CAVEAT } from "../cs-kit";
-import { SlowMoSwitch, SwipeDeck } from "./deck";
+import { CoverFace } from "./cover-face";
+import { DeckCoverContext, SlowMoSwitch, SwipeDeck } from "./deck";
 import { GrainTable } from "./grain-table";
 
 const w = fcV2.whyFlashcards;
+const renderCover = (priority?: boolean) => <CoverFace priority={priority} />;
 
 export function LearnerDeck() {
     return (
@@ -25,14 +27,16 @@ export function LearnerDeck() {
                     </p>
                     <SlowMoSwitch label={w.slowMo} className="[--fc-switch-knob:#1a1414]" />
                 </div>
-                <SwipeDeck
-                    cards={w.deck}
-                    label={w.deckLabel}
-                    controls={w.controls}
-                    complete={w.complete}
-                    restart={w.restart}
-                    className="mx-auto mt-6 w-full max-w-[340px] md:mt-8"
-                />
+                <DeckCoverContext.Provider value={renderCover}>
+                    <SwipeDeck
+                        cards={w.deck}
+                        label={w.deckLabel}
+                        controls={w.controls}
+                        complete={w.complete}
+                        restart={w.restart}
+                        className="mx-auto mt-6 w-full max-w-[340px] md:mt-8"
+                    />
+                </DeckCoverContext.Provider>
                 <p className="v2-mono mt-5 hidden text-center text-[11px] text-white/60 md:block">{w.keys}</p>
             </GrainTable>
             <figcaption className="v2-mono mt-3 text-[11px] text-[var(--v2-muted)] md:text-[12px]">{w.demoCaption}</figcaption>

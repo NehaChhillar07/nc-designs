@@ -104,9 +104,10 @@ export const v2Pages = {
                     { prefix: "+", value: 48, suffix: "%", label: "admin engagement" },
                     { prefix: "+", value: 32, suffix: "%", label: "report adoption" },
                     // Emirates 24|7, 9 Aug 2026: "more than 1.42 million visitors since its launch on 12 July 2025".
-                    { prefix: "", value: 1.42, decimals: 2, suffix: "M", label: "ecrime hub visitors, first year" },
+                    { prefix: "", value: 1.42, decimals: 2, suffix: "M", label: "cybercrime portal visitors, first year" },
                 ],
-                work: ["human-firewall", "flashcard-training", "ecrime-hub"],
+                // Hidden for now (lib/locked.ts): "security-platform", "cybercrime-portal".
+                work: ["microlearning"],
             },
             {
                 id: "solo",
@@ -145,6 +146,7 @@ export const v2Pages = {
         // pulls the matching proof onto the desk: a real result from a real
         // project, with its source, never a number on its own. The finished
         // sentence travels with the booking as its note.
+        lockedStamp: "under NDA",
         sentence: {
             pre: "i'm building",
             mid: "for",
@@ -156,67 +158,73 @@ export const v2Pages = {
             // Every answer deals a real screen with a sourced result. Numbers
             // are the case studies' own (Human Firewall: before and after, all
             // 10 migrated clients; eCrime Hub: Emirates 24|7, Aug 2026).
+            // The Infosec proofs (locked: true) are behind the passcode
+            // (lib/locked.ts): no screens, generic names, the result stays.
             stuck: [
                 {
                     id: "onboarding",
                     label: "onboarding",
                     value: "+48%",
                     what: "admin engagement",
-                    source: "human firewall · four questions replaced the campaign form. all 10 migrated clients, before and after",
-                    href: "/case-study/human-firewall",
-                    link: "read how",
-                    image: { src: "/work/1st-case study/campaign-wizard-4-questions.png", alt: "Human Firewall's campaign setup: four questions instead of a long form", position: "left top", ratio: 4 / 3 },
+                    source: "security platform · four questions replaced the campaign form. all 10 migrated clients, before and after",
+                    // Hidden for now (lib/locked.ts): the result stays, the link goes.
+                    // href: "/case-study/security-platform",
+                    // link: "read how · passcode",
+                    locked: true,
                 },
                 {
                     id: "support",
                     label: "too many support tickets",
                     value: "−20%",
                     what: "feature and bug escalations",
-                    source: "human firewall · roughly, on onboarded customers",
-                    href: "/case-study/human-firewall",
-                    link: "read how",
-                    image: { src: "/work/1st-case study/ai-campaign-generation.png", alt: "Human Firewall's AI campaign generation: the campaign drafted for the admin to review", position: "left top", ratio: 4 / 3 },
+                    source: "security platform · roughly, on onboarded customers",
+                    // Hidden for now (lib/locked.ts): the result stays, the link goes.
+                    // href: "/case-study/security-platform",
+                    // link: "read how · passcode",
+                    locked: true,
                 },
                 {
                     id: "reports",
                     label: "reports nobody opens",
                     value: "+32%",
                     what: "report adoption",
-                    source: "human firewall · portal downloads, the same 10 clients",
-                    href: "/case-study/human-firewall",
-                    link: "read how",
-                    image: { src: "/work/1st-case study/hero-image.png", alt: "The Human Firewall dashboard: the human risk index for an organisation", position: "left top", ratio: 4 / 3 },
+                    source: "security platform · portal downloads, the same 10 clients",
+                    // Hidden for now (lib/locked.ts): the result stays, the link goes.
+                    // href: "/case-study/security-platform",
+                    // link: "read how · passcode",
+                    locked: true,
                 },
                 {
                     id: "finishing",
                     label: "getting people to finish",
                     value: "20% → 80%",
                     what: "training completion",
-                    source: "flashcard builder · live on 10 enterprise clients",
-                    href: "/case-study/flashcard-training",
-                    link: "read how",
-                    // 4:3 like every print, so no proof is ever bigger than the one before.
-                    image: { src: "/work/flashcard/hf-cards.png", alt: "The real cover card of a live training pack, client logo blurred", position: "center 45%", ratio: 4 / 3 },
+                    source: "microlearning builder · live on 10 enterprise clients",
+                    href: "/case-study/microlearning",
+                    link: "read how · passcode",
+                    locked: true,
                 },
                 {
                     id: "acting",
                     label: "getting people to act",
                     value: "1.42M",
                     what: "visitors in its first year",
-                    source: "ecrime hub · for dubai police. every report click alerts a security team",
-                    href: "/case-study/ecrime-hub",
-                    link: "read how",
-                    image: { src: "/work/ecrime-hub/hero-poster.jpg", alt: "The eCrime Hub homepage over the Dubai skyline", position: "center", ratio: 4 / 3 },
+                    source: "cybercrime portal · for a government client. every report click alerts a security team",
+                    // Hidden for now (lib/locked.ts): the result stays, the link goes.
+                    // href: "/case-study/cybercrime-portal",
+                    // link: "read how · passcode",
+                    locked: true,
                 },
                 {
                     id: "scale",
                     label: "content that has to scale",
                     value: "40+",
                     what: "pages from three templates",
-                    source: "ecrime hub · in arabic and english, for dubai police",
-                    href: "/case-study/ecrime-hub",
-                    link: "read how",
-                    image: { src: "/work/ecrime-hub/content-page.png", alt: "An eCrime Hub content page built from one of its three templates", position: "left top", ratio: 4 / 3 },
+                    source: "cybercrime portal · in arabic and english, for a government client",
+                    // Hidden for now (lib/locked.ts): the result stays, the link goes.
+                    // href: "/case-study/cybercrime-portal",
+                    // link: "read how · passcode",
+                    locked: true,
                 },
                 {
                     id: "first",
@@ -276,6 +284,50 @@ export const v2Pages = {
             email: "or email me",
             emailSubject: "Project inquiry",
         },
+    },
+
+    // The gate in front of the three Infosec Ventures studies (lib/locked.ts,
+    // proxy.ts). Public copy, so no product, client or source names: those
+    // live only inside the studies.
+    locked: {
+        meta: {
+            title: "Under NDA · Neha Chhillar",
+            description: "A case study under NDA. Ask Neha for the passcode.",
+        },
+        eyebrow: "case study · under NDA",
+        stamp: "under NDA",
+        heading: "this one's under NDA.",
+        body: "the work and the numbers are real, but the client's screens stay private. ask me for the passcode: it opens all three NDA studies on this device for 30 days.",
+        studies: {
+            "security-platform": {
+                title: "an AI-native security platform",
+                line: "a 10-year-old enterprise security platform, rebuilt AI-native, as the only designer.",
+                result: "admin engagement +48%",
+            },
+            microlearning: {
+                title: "a microlearning builder",
+                line: "security training that people actually finish, on 10 enterprise clients.",
+                result: "completion 20% → 80%",
+            },
+            "cybercrime-portal": {
+                title: "a cybercrime reporting portal",
+                line: "a public reporting portal for a government client, in arabic and english.",
+                result: "1.42M visitors, first year",
+            },
+        },
+        form: {
+            label: "passcode",
+            button: "open it",
+            wrong: "that's not it. try again, or ask me for it.",
+            wait: "too many tries for now. give it ten minutes, or ask me for the passcode.",
+        },
+        ask: {
+            lead: "no passcode yet?",
+            call: "schedule a call",
+            email: "or email me",
+            emailSubject: "passcode for your NDA case studies",
+        },
+        back: { href: V2.home, label: "← back to the desk" },
     },
 
     notFound: {

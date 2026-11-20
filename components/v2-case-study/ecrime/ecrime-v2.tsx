@@ -5,7 +5,7 @@
 // the one decision that matters (report, don't rebuild) is the moment the
 // reader tries. Every conclusion is in the text.
 
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import Link from "next/link";
 
 import { GRID } from "@/components/home-v2/grid";

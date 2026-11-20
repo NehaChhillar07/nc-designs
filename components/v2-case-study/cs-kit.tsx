@@ -5,7 +5,7 @@
 // Rules: design-system/neha-portfolio/pages/case-study-v2.md
 
 import { motion, useInView, useScroll, useTransform } from "motion/react";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { GRID } from "@/components/home-v2/grid";
