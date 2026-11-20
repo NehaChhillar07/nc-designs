@@ -251,14 +251,18 @@ export function FlashcardV2() {
                     <Gap />
                     <Paras items={wi.body} />
                     <Gap />
-                    <Prose>
-                        <p>
-                            <Link href={wi.crossLinkHref} className="v2-link">
-                                {wi.crossLinkText} →
-                            </Link>
-                        </p>
-                    </Prose>
-                    <Gap />
+                    {wi.crossLinkHref && (
+                        <>
+                            <Prose>
+                                <p>
+                                    <Link href={wi.crossLinkHref} className="v2-link">
+                                        {wi.crossLinkText} →
+                                    </Link>
+                                </p>
+                            </Prose>
+                            <Gap />
+                        </>
+                    )}
                     <PullQuote>{wi.pullQuote}</PullQuote>
                 </C>
                 <BigGap />

@@ -233,7 +233,9 @@ export const fcV2 = {
     whereItIs: {
         ...fc.whereItIs,
         body: TRIM.whereItIs,
-        crossLinkHref: "/case-study/security-platform",
+        // Hidden for now (lib/locked.ts): no cross-link while the study is off the site.
+        // crossLinkHref: "/case-study/security-platform",
+        crossLinkHref: "",
         outcome: {
             prefix: "~",
             value: 80,
@@ -259,12 +261,17 @@ export const fcV2 = {
         ],
     },
 
+    // Hidden for now (lib/locked.ts), eCrime Hub was next:
+    // title: "eCrime Hub",
+    // line: "1.42 million visitors in its first year, for dubai police. every report click alerts a security team",
+    // href: "/case-study/cybercrime-portal",
+    // shot: { src: "/work/locked/ecrime-hub/hero-poster.jpg", alt: "", w: 1600, h: 852, bar: "ecrime hub" },
     next: {
         label: "next case study",
-        title: "eCrime Hub",
-        line: "1.42 million visitors in its first year, for dubai police. every report click alerts a security team",
-        href: "/case-study/cybercrime-portal",
-        shot: { src: "/work/locked/ecrime-hub/hero-poster.jpg", alt: "", w: 1600, h: 852, bar: "ecrime hub" } satisfies Shot,
+        title: "unsaid",
+        line: "an anonymous confessions app, idea to live, solo, in three weeks",
+        href: "/case-study/unsaid",
+        shot: { src: "/work/unsaid/home-dark.png", alt: "", w: 796, h: 1731, bar: "unsaid" } satisfies Shot,
     },
 };
 

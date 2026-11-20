@@ -37,7 +37,8 @@ for (const [w, reduce] of [[1440, false], [390, false], [1440, true]]) {
     await page.evaluate(() => document.querySelector("[data-proof]").scrollIntoView({ block: "center" }));
     if (w >= 768) await page.mouse.move(2, 2); // phones have no hover; a mouse there would pause it
     const first = await proof(page);
-    r.ok(`${tag}: shows a proof with its source`, first.includes(" · ") && first.includes("read how"));
+    // Proofs from hidden studies (lib/locked.ts) keep their source but lose the "read how" link.
+    r.ok(`${tag}: shows a proof with its source`, first.includes(" · "));
     await wait(5200);
     const later = await proof(page);
     if (reduce) r.ok(`${tag}: stays still on its own`, later === first);
@@ -116,7 +117,10 @@ for (const [w, reduce] of [[1440, false], [390, false], [1440, true]]) {
                 // A locked (NDA) proof shows a redacted page and never a screen.
                 const locked = !!f?.querySelector("[data-locked]");
                 const shows = locked ? !img : !!img && img.complete && img.naturalWidth > 0;
-                return shows && f.innerText.includes("·") && f.innerText.includes("read how");
+                // A link only where the study is on the site: never one to a 404.
+                const link = f.querySelector("a[href]")?.getAttribute("href");
+                const linkOk = !link || !/security-platform|cybercrime-portal/.test(link);
+                return shows && f.innerText.includes("·") && linkOk;
             });
             if (!ok) bad.push(label);
         }

@@ -15,8 +15,17 @@ export const LOCKED_STUDIES = [
 
 export type LockedSlug = (typeof LOCKED_STUDIES)[number]["slug"];
 
+// Off the site for now (Neha, 2026-11-20): these answer 404, even with the
+// passcode, and every link and print to them is commented out in the data
+// files (search "hidden for now"). To bring one back, drop it from this list
+// and restore those lines.
+export const HIDDEN_STUDIES: readonly LockedSlug[] = ["security-platform", "cybercrime-portal"];
+export const isHidden = (slug: LockedSlug) => HIDDEN_STUDIES.includes(slug);
+
 export const lockedPath = (slug: LockedSlug) => `/case-study/${slug}`;
 export const LOCKED_PATHS: string[] = LOCKED_STUDIES.map((s) => lockedPath(s.slug));
+// The locked studies that are on the site right now.
+const OPEN_PATHS = LOCKED_STUDIES.filter((s) => !isHidden(s.slug)).map((s) => lockedPath(s.slug));
 export const LOCKED_ASSET_PREFIX = "/work/locked/";
 
 export const UNLOCK_COOKIE = "nc_cs";
@@ -28,9 +37,10 @@ export function lockedSlugFor(path: string): LockedSlug | null {
     return LOCKED_STUDIES.find((s) => lockedPath(s.slug) === clean)?.slug ?? null;
 }
 
-/** Where to send someone after unlocking: only ever one of the locked studies. */
+/** Where to send someone after unlocking: only ever one of the locked studies on the site. */
 export function safeNext(next: unknown): string {
-    return typeof next === "string" && lockedSlugFor(next) ? next.replace(/\/+$/, "") : LOCKED_PATHS[0];
+    const slug = typeof next === "string" ? lockedSlugFor(next) : null;
+    return slug && !isHidden(slug) ? lockedPath(slug) : OPEN_PATHS[0];
 }
 
 // The cookie holds a signature of the passcode, never the passcode itself.

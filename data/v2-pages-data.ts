@@ -106,7 +106,8 @@ export const v2Pages = {
                     // Emirates 24|7, 9 Aug 2026: "more than 1.42 million visitors since its launch on 12 July 2025".
                     { prefix: "", value: 1.42, decimals: 2, suffix: "M", label: "cybercrime portal visitors, first year" },
                 ],
-                work: ["security-platform", "microlearning", "cybercrime-portal"],
+                // Hidden for now (lib/locked.ts): "security-platform", "cybercrime-portal".
+                work: ["microlearning"],
             },
             {
                 id: "solo",
@@ -166,8 +167,9 @@ export const v2Pages = {
                     value: "+48%",
                     what: "admin engagement",
                     source: "security platform · four questions replaced the campaign form. all 10 migrated clients, before and after",
-                    href: "/case-study/security-platform",
-                    link: "read how · passcode",
+                    // Hidden for now (lib/locked.ts): the result stays, the link goes.
+                    // href: "/case-study/security-platform",
+                    // link: "read how · passcode",
                     locked: true,
                 },
                 {
@@ -176,8 +178,9 @@ export const v2Pages = {
                     value: "−20%",
                     what: "feature and bug escalations",
                     source: "security platform · roughly, on onboarded customers",
-                    href: "/case-study/security-platform",
-                    link: "read how · passcode",
+                    // Hidden for now (lib/locked.ts): the result stays, the link goes.
+                    // href: "/case-study/security-platform",
+                    // link: "read how · passcode",
                     locked: true,
                 },
                 {
@@ -186,8 +189,9 @@ export const v2Pages = {
                     value: "+32%",
                     what: "report adoption",
                     source: "security platform · portal downloads, the same 10 clients",
-                    href: "/case-study/security-platform",
-                    link: "read how · passcode",
+                    // Hidden for now (lib/locked.ts): the result stays, the link goes.
+                    // href: "/case-study/security-platform",
+                    // link: "read how · passcode",
                     locked: true,
                 },
                 {
@@ -206,8 +210,9 @@ export const v2Pages = {
                     value: "1.42M",
                     what: "visitors in its first year",
                     source: "cybercrime portal · for a government client. every report click alerts a security team",
-                    href: "/case-study/cybercrime-portal",
-                    link: "read how · passcode",
+                    // Hidden for now (lib/locked.ts): the result stays, the link goes.
+                    // href: "/case-study/cybercrime-portal",
+                    // link: "read how · passcode",
                     locked: true,
                 },
                 {
@@ -216,8 +221,9 @@ export const v2Pages = {
                     value: "40+",
                     what: "pages from three templates",
                     source: "cybercrime portal · in arabic and english, for a government client",
-                    href: "/case-study/cybercrime-portal",
-                    link: "read how · passcode",
+                    // Hidden for now (lib/locked.ts): the result stays, the link goes.
+                    // href: "/case-study/cybercrime-portal",
+                    // link: "read how · passcode",
                     locked: true,
                 },
                 {

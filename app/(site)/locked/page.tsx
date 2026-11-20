@@ -28,7 +28,7 @@ type Props = { searchParams: Promise<{ [key: string]: string | string[] | undefi
 export default async function LockedPage({ searchParams }: Props) {
     const q = await searchParams;
     const next = safeNext(q.next);
-    const slug = lockedSlugFor(next) ?? "security-platform";
+    const slug = lockedSlugFor(next) ?? "microlearning";
     const study = L.studies[slug];
     const problem = q.wait ? L.form.wait : q.wrong ? L.form.wrong : null;
     const cal = resolveToken(CAL_LINK);

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { LOCKED_ASSET_PREFIX, UNLOCK_COOKIE, isUnlocked, lockedSlugFor } from "@/lib/locked";
+import { LOCKED_ASSET_PREFIX, UNLOCK_COOKIE, isHidden, isUnlocked, lockedSlugFor } from "@/lib/locked";
 
 // The passcode gate for the three locked case studies (lib/locked.ts).
 //   - A locked study without a valid unlock cookie is answered with the gate
@@ -37,6 +37,9 @@ export async function proxy(request: NextRequest) {
 
     const slug = lockedSlugFor(pathname);
     if (!slug) return NextResponse.next();
+    // Hidden for now, passcode or not: the site's plain 404, served from an
+    // address with no page, so none of the study's scripts come with it.
+    if (isHidden(slug)) return withHeaders(NextResponse.rewrite(new URL("/_hidden-study", request.url)));
     if (unlocked) return withHeaders(NextResponse.next());
 
     const gate = new URL("/locked", request.url);

@@ -216,9 +216,11 @@ function ProofPrint({ p }: { p: Stuck }) {
             )}
             <figcaption className="px-1 pb-3 pt-4">
                 <span className="v2-mono block text-[12px] leading-snug text-[var(--v2-muted)]">{p.source}</span>
-                <Link href={p.href} prefetch={false} className="v2-mono v2-link mt-2 inline-block text-[12px]">
-                    {p.link} →
-                </Link>
+                {"href" in p && p.href && (
+                    <Link href={p.href} prefetch={false} className="v2-mono v2-link mt-2 inline-block text-[12px]">
+                        {p.link} →
+                    </Link>
+                )}
             </figcaption>
             {/* the result, stamped across the print */}
             <span className="absolute -left-3 top-[42%] -rotate-[5deg] md:top-[58%] border-2 border-[var(--v2-oxblood)] bg-[#f7f3ec] px-3 py-1.5 shadow-[0_10px_20px_-14px_rgba(60,10,12,0.6)] md:-left-8">

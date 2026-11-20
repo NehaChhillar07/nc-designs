@@ -179,9 +179,13 @@ export function IntroBand() {
                 <span className="md:hidden">{hero.bio.short}</span>
                 <span className="hidden md:inline">
                     {hero.bio.before}{" "}
-                    <Link href={hero.bio.linkHref} className="v2-link">
-                        {hero.bio.linkText}
-                    </Link>{" "}
+                    {hero.bio.linkHref ? (
+                        <Link href={hero.bio.linkHref} className="v2-link">
+                            {hero.bio.linkText}
+                        </Link>
+                    ) : (
+                        hero.bio.linkText
+                    )}{" "}
                     {hero.bio.after}
                 </span>
                 {/* What she wants next, set apart so a skimming reader can't miss it. */}

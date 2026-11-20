@@ -174,7 +174,9 @@ export const homeV2Data = {
             short: "before that, first designer at two companies.",
             before: "before that, first designer at two companies. i rebuilt",
             linkText: "a 10-year-old security platform",
-            linkHref: "/case-study/security-platform",
+            // Hidden for now (lib/locked.ts): plain text until the study is back.
+            // linkHref: "/case-study/security-platform",
+            linkHref: "",
             // "solo" read as no team; she was the only designer, with 1 PM and 8 engineers.
             after: "as an AI-native platform, as the only designer. it serves 100+ enterprise clients.",
         },
@@ -208,22 +210,23 @@ export const homeV2Data = {
         deckPrev: "previous project",
         deckNext: "next project",
         rows: [
-            {
-                // Public names only from here: the real names live inside the
-                // locked studies (lib/locked.ts).
-                id: "security-platform",
-                name: "security platform",
-                outcome: "admins launch without calling support. engagement +48%",
-                status: "shipped",
-                year: "2025–26",
-                href: "/case-study/security-platform",
-                thumb: "",
-                thumbAlt: "",
-                locked: { line: "AI-native enterprise security", result: "engagement +48%" },
-                readingTime: "8 min",
-                tier: "featured",
-                desk: { desktop: { x: 52, y: 5, w: 400, r: -3 }, phone: { x: 3, y: 0, w: 220, r: -3 } },
-            },
+            // Hidden for now (lib/locked.ts).
+            // {
+            //     // Public names only from here: the real names live inside the
+            //     // locked studies (lib/locked.ts).
+            //     id: "security-platform",
+            //     name: "security platform",
+            //     outcome: "admins launch without calling support. engagement +48%",
+            //     status: "shipped",
+            //     year: "2025–26",
+            //     href: "/case-study/security-platform",
+            //     thumb: "",
+            //     thumbAlt: "",
+            //     locked: { line: "AI-native enterprise security", result: "engagement +48%" },
+            //     readingTime: "8 min",
+            //     tier: "featured",
+            //     desk: { desktop: { x: 52, y: 5, w: 400, r: -3 }, phone: { x: 3, y: 0, w: 220, r: -3 } },
+            // },
             {
                 id: "microlearning",
                 name: "microlearning builder",
@@ -236,7 +239,9 @@ export const homeV2Data = {
                 locked: { line: "security training people finish", result: "completion 20% → 80%" },
                 readingTime: "6 min",
                 tier: "featured",
-                desk: { desktop: { x: 80, y: 30, w: 250, r: 4 }, phone: { x: 47, y: 33, w: 170, r: 4 } },
+                // In the security platform's spot while that study is hidden. Was:
+                // desk: { desktop: { x: 80, y: 30, w: 250, r: 4 }, phone: { x: 47, y: 33, w: 170, r: 4 } },
+                desk: { desktop: { x: 55, y: 8, w: 330, r: -3 }, phone: { x: 3, y: 0, w: 220, r: -3 } },
             },
             {
                 id: "unsaid",
@@ -266,22 +271,23 @@ export const homeV2Data = {
                 desk: { desktop: { x: 73.6, y: 65, w: 170, r: 2 }, phone: { x: 31, y: 79, w: 112, r: 2 } },
                 fan: { desktop: { dx: 0, dy: -6, r: 1 }, phone: { dx: 0, dy: -4, r: 1 } },
             },
-            {
-                id: "cybercrime-portal",
-                name: "cybercrime portal",
-                // "<3 clicks, down from 6+" waits for a source (see the v2 study's notes).
-                outcome: "1.42 million visitors in its first year, for a government client. every report click alerts a security team",
-                status: "client",
-                year: "2025",
-                href: "/case-study/cybercrime-portal",
-                thumb: "",
-                thumbAlt: "",
-                locked: { line: "public reporting, government client", result: "1.42M visitors, year one" },
-                readingTime: "4 min",
-                tier: "more",
-                desk: { desktop: { x: 74.2, y: 66, w: 170, r: 6 }, phone: { x: 32, y: 80, w: 112, r: 6 } },
-                fan: { desktop: { dx: 175, dy: 20, r: 8 }, phone: { dx: 92, dy: 8, r: 9 } },
-            },
+            // Hidden for now (lib/locked.ts).
+            // {
+            //     id: "cybercrime-portal",
+            //     name: "cybercrime portal",
+            //     // "<3 clicks, down from 6+" waits for a source (see the v2 study's notes).
+            //     outcome: "1.42 million visitors in its first year, for a government client. every report click alerts a security team",
+            //     status: "client",
+            //     year: "2025",
+            //     href: "/case-study/cybercrime-portal",
+            //     thumb: "",
+            //     thumbAlt: "",
+            //     locked: { line: "public reporting, government client", result: "1.42M visitors, year one" },
+            //     readingTime: "4 min",
+            //     tier: "more",
+            //     desk: { desktop: { x: 74.2, y: 66, w: 170, r: 6 }, phone: { x: 32, y: 80, w: 112, r: 6 } },
+            //     fan: { desktop: { dx: 175, dy: 20, r: 8 }, phone: { dx: 92, dy: 8, r: 9 } },
+            // },
         ] as WorkRow[],
     },
 
@@ -292,7 +298,8 @@ export const homeV2Data = {
             {
                 line: "i start with the problem, not the screen.",
                 receipt: "low compromise meant low engagement, not low risk",
-                href: "/case-study/security-platform",
+                // Hidden for now (lib/locked.ts).
+                // href: "/case-study/security-platform",
             },
             {
                 line: "my calls come with evidence, not taste.",
