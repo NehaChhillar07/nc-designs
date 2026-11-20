@@ -16,6 +16,27 @@ function keyMatches(given: string | null): boolean {
   return timingSafeEqual(h(given), h(want));
 }
 
+// "IN_Gurugram" → { country: "IN", city: "Gurugram" }, as one key.
+function placeName(raw: string): string | null {
+  const [cc, city] = raw.split("_");
+  if (!cc || !/^[A-Z]{2}$/.test(cc)) return null;
+  return `${cc}|${(city ?? "unknown").replace(/-/g, " ")}`;
+}
+
+function add(map: Map<string, Set<string>>, key: string, sid: string) {
+  const s = map.get(key) ?? new Set<string>();
+  s.add(sid);
+  map.set(key, s);
+}
+
+const ranked = (map?: Map<string, Set<string>>) =>
+  [...(map ?? new Map<string, Set<string>>()).entries()]
+    .map(([key, s]) => {
+      const [country, city] = key.split("|");
+      return { country, city, visitors: s.size };
+    })
+    .sort((a, b) => b.visitors - a.visitors);
+
 // Aggregates the beacons stored by /api/t into per-page and per-day
 // numbers. Guarded by STATS_KEY so only Neha can read it.
 export async function GET(req: Request) {
@@ -26,6 +47,11 @@ export async function GET(req: Request) {
   const pages = new Map<string, PageAgg>();
   const days = new Map<string, PageAgg>();
   const allSessions = new Set<string>();
+  // Where from: sessions per place, overall and per page. Only visits since
+  // location was added carry one.
+  const places = new Map<string, Set<string>>();
+  const pagePlaces = new Map<string, Map<string, Set<string>>>();
+  const located = new Set<string>();
   let totalMs = 0;
 
   let cursor: string | undefined;
@@ -41,6 +67,14 @@ export async function GET(req: Request) {
       const path = parts[0].replace(/\|/g, "/") || "/";
       const sid = parts[2];
       const day = segs[1];
+      const where = parts.length >= 5 ? placeName(parts[3]) : null;
+      if (where) {
+        located.add(sid);
+        add(places, where, sid);
+        const pp = pagePlaces.get(path) ?? new Map<string, Set<string>>();
+        add(pp, where, sid);
+        pagePlaces.set(path, pp);
+      }
 
       totalMs += ms;
       allSessions.add(sid);
@@ -67,8 +101,11 @@ export async function GET(req: Request) {
           visitors: a.sessions.size,
           totalMs: a.totalMs,
           avgMs: Math.round(a.totalMs / a.sessions.size),
+          places: ranked(pagePlaces.get(path)).slice(0, 3),
         }))
         .sort((a, b) => b.totalMs - a.totalMs),
+      located: located.size,
+      places: ranked(places),
       days: [...days.entries()]
         .map(([day, a]) => ({ day, visitors: a.sessions.size, totalMs: a.totalMs }))
         .sort((a, b) => a.day.localeCompare(b.day)),
