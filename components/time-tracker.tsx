@@ -23,6 +23,9 @@ export function TimeTracker() {
       const ms = Math.min(Math.round(s.accumulated), 30 * 60 * 1000);
       s.accumulated = 0;
       if (ms < 1000 || !s.path) return;
+      // Automated browsers (the site-check suite, crawlers driving Chrome)
+      // set navigator.webdriver; they aren't readers, so they aren't counted.
+      if (navigator.webdriver) return;
       let sid = "";
       try {
         sid = sessionStorage.getItem("t_sid") || "";

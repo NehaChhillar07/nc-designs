@@ -2,11 +2,15 @@
 
 import { useEffect, useState } from "react";
 
+type Place = { country: string; city: string; visitors: number };
+
 type Stats = {
   since: string;
   visitors: number;
   totalMs: number;
-  pages: { path: string; visitors: number; totalMs: number; avgMs: number }[];
+  located?: number;
+  places?: Place[];
+  pages: { path: string; visitors: number; totalMs: number; avgMs: number; places?: Place[] }[];
   days: { day: string; visitors: number; totalMs: number }[];
 };
 
@@ -17,6 +21,17 @@ function fmt(ms: number): string {
   if (m < 60) return `${m}m ${s % 60}s`;
   return `${Math.floor(m / 60)}h ${m % 60}m`;
 }
+
+// "IN" → "India", in the reader's language; the code if the browser can't say.
+function countryName(code: string): string {
+  try {
+    return new Intl.DisplayNames(undefined, { type: "region" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+const placeLabel = (p: Place) => (p.city && p.city !== "unknown" ? `${p.city}, ${countryName(p.country)}` : countryName(p.country));
 
 function pageName(path: string): string {
   if (path === "/") return "home";
@@ -58,7 +73,7 @@ export function StatsView() {
 
   return (
     <main id="main-content" className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto max-w-2xl px-6 py-20">
+      <div className="mx-auto max-w-3xl px-6 py-20">
         <h1 className="text-[32px] font-semibold tracking-tight">how people read this site</h1>
         <p className="mt-2 text-[16px] text-muted-foreground">
           Who visited and how long they stayed on each page. Counting started 3 September 2026.
@@ -91,18 +106,52 @@ export function StatsView() {
                   <thead>
                     <tr className="border-b border-border text-left text-muted-foreground">
                       <th className="py-2 pr-4 font-normal">page</th>
-                      <th className="py-2 pr-4 text-right font-normal">visitors</th>
-                      <th className="py-2 pr-4 text-right font-normal">total time</th>
-                      <th className="py-2 text-right font-normal">avg per visitor</th>
+                      <th className="py-2 pr-4 text-right font-normal whitespace-nowrap">visitors</th>
+                      <th className="py-2 pr-4 text-right font-normal whitespace-nowrap">total time</th>
+                      <th className="py-2 pr-4 text-right font-normal whitespace-nowrap">avg per visitor</th>
+                      <th className="py-2 font-normal">top places</th>
                     </tr>
                   </thead>
                   <tbody>
                     {stats.pages.map((p) => (
                       <tr key={p.path} className="border-b border-border/50">
                         <td className="py-3 pr-4">{pageName(p.path)}</td>
-                        <td className="py-3 pr-4 text-right tabular-nums">{p.visitors}</td>
-                        <td className="py-3 pr-4 text-right tabular-nums">{fmt(p.totalMs)}</td>
-                        <td className="py-3 text-right tabular-nums">{fmt(p.avgMs)}</td>
+                        <td className="py-3 pr-4 text-right tabular-nums whitespace-nowrap">{p.visitors}</td>
+                        <td className="py-3 pr-4 text-right tabular-nums whitespace-nowrap">{fmt(p.totalMs)}</td>
+                        <td className="py-3 pr-4 text-right tabular-nums whitespace-nowrap">{fmt(p.avgMs)}</td>
+                        <td className="py-3 text-[14px] text-muted-foreground">
+                          {(p.places ?? []).map((pl) => `${placeLabel(pl)} (${pl.visitors})`).join(" · ")}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            <h2 className="mt-16 text-[18px] font-semibold">where from</h2>
+            <p className="mt-2 text-[14px] text-muted-foreground">
+              Town and country of each visitor&apos;s connection, as Vercel sees it: a broadband or
+              mobile network&apos;s location, not a home address, and a VPN shows the VPN&apos;s.
+              Counted from 20 November 2026, so {stats.located ?? 0} of {stats.visitors} visitors
+              have one. Your own visits count too.
+            </p>
+            {(stats.places ?? []).length === 0 ? (
+              <p className="mt-4 text-muted-foreground">Nothing yet.</p>
+            ) : (
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full text-[16px]">
+                  <thead>
+                    <tr className="border-b border-border text-left text-muted-foreground">
+                      <th className="py-2 pr-4 font-normal">place</th>
+                      <th className="py-2 text-right font-normal whitespace-nowrap">visitors</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(stats.places ?? []).map((pl) => (
+                      <tr key={`${pl.country}-${pl.city}`} className="border-b border-border/50">
+                        <td className="py-3 pr-4">{placeLabel(pl)}</td>
+                        <td className="py-3 text-right tabular-nums whitespace-nowrap">{pl.visitors}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -118,16 +167,16 @@ export function StatsView() {
                     <thead>
                       <tr className="border-b border-border text-left text-muted-foreground">
                         <th className="py-2 pr-4 font-normal">day</th>
-                        <th className="py-2 pr-4 text-right font-normal">visitors</th>
-                        <th className="py-2 text-right font-normal">total time</th>
+                        <th className="py-2 pr-4 text-right font-normal whitespace-nowrap">visitors</th>
+                        <th className="py-2 text-right font-normal whitespace-nowrap">total time</th>
                       </tr>
                     </thead>
                     <tbody>
                       {stats.days.map((d) => (
                         <tr key={d.day} className="border-b border-border/50">
                           <td className="py-3 pr-4 tabular-nums">{d.day}</td>
-                          <td className="py-3 pr-4 text-right tabular-nums">{d.visitors}</td>
-                          <td className="py-3 text-right tabular-nums">{fmt(d.totalMs)}</td>
+                          <td className="py-3 pr-4 text-right tabular-nums whitespace-nowrap">{d.visitors}</td>
+                          <td className="py-3 text-right tabular-nums whitespace-nowrap">{fmt(d.totalMs)}</td>
                         </tr>
                       ))}
                     </tbody>
